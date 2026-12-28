@@ -257,7 +257,7 @@ def poll_task(task_id: str) -> Dict[str, Any]:
  return {"ok": False, "message": "task not found"}
     status = task.get("status", "pending")
  if status == "done":
- return {"ok": True, "status": "done", "data": task.get("result") or {}}
+ return {"ok": True, "status": "done", "data": task.get("result") or {&#125;&#125;
  if status == "failed":
  return {"ok": False, "status": "failed", <span class=[Truncated]
 ```

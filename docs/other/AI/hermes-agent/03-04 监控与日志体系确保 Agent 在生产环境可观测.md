@@ -244,7 +244,7 @@ scrape_configs:
 
 ### 2.3 构建 Grafana 日志面板
 
-在 Grafana 中添加一个 `Loki` 数据源，然后在仪表板中使用 ``Logs`` 面板，输入查询 `{app="hermes-agent"} | json | line_format "{{.levelname}} [{{.model_backend}}] {{.message}} ({{.latency_ms}}ms)"`，就能得到一个漂亮的结构化日志流，支持按时间、模型后端实时过滤。
+在 Grafana 中添加一个 `Loki` 数据源，然后在仪表板中使用 ``Logs`` 面板，输入查询 `{app="hermes-agent"} | json | line_format "&#123;&#123;.levelname&#125;&#125; [&#123;&#123;.model_backend&#125;&#125;] &#123;&#123;.message&#125;&#125; (&#123;&#123;.latency_ms&#125;&#125;ms)"`，就能得到一个漂亮的结构化日志流，支持按时间、模型后端实时过滤。
 
 ### 2.4 预期结果
 

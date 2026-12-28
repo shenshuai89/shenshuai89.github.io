@@ -362,9 +362,9 @@ description: React 组件设计模式、Hooks 使用指南、性能优化技巧
 
 ## 目录
 
-- [Hooks 使用指南](./chapters/hooks.md)
-- [Context 最佳实践](./chapters/context.md)
-- [性能优化](./chapters/performance.md)
+- Hooks 使用指南
+- Context 最佳实践
+- 性能优化
 
 ## 核心原则
 
