@@ -12,11 +12,11 @@ jobs:
     name: deploy to shenshuai89.github.io
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3
       - name: install node
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v3.0.0
         with:
-          node-version: '20.x'
+          node-version: '16.17.0'
           registry-url: https://registry.npmjs.org
       - name: 全局安装依赖
         run: npm install
