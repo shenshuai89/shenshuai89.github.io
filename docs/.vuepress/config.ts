@@ -69,6 +69,7 @@ export default {
         text: "其它技术",
         link: "/other/",
         items: [
+          { text: "AI", link: "/other/AI/" },
           { text: "计算机基础", link: "/other/computer/" },
           { text: "后端语言", link: "/other/backend/" },
           { text: "linux", link: "/other/linux/" },
@@ -249,6 +250,63 @@ export default {
           title: "开发工具",
           path: "/other/tool/",
           children: dynamicSideBar("/other/tool/"),
+        },
+      ],
+      "/other/AI/": [
+        {
+          title: "Agent Skills 入门到精通",
+          path: "/other/AI/agent-skills/",
+          children: dynamicSideBar("/other/AI/agent-skills/"),
+        },
+        {
+          title: "Agent设计模式之美",
+          path: "/other/AI/agent/",
+          children: dynamicSideBar("/other/AI/agent/"),
+        },
+        {
+          title: "AGI产品经理全栈进化指南",
+          path: "/other/AI/agi/",
+          children: dynamicSideBar("/other/AI/agi/"),
+        },
+        {
+          title: "AI Agent 系统设计面试现场",
+          path: "/other/AI/ai-agent/",
+          children: dynamicSideBar("/other/AI/ai-agent/"),
+        },
+        {
+          title: "Claude Code 企业级全链路开发实战",
+          path: "/other/AI/claude-code/",
+          children: dynamicSideBar("/other/AI/claude-code/"),
+        },
+        {
+          title: "Claude Code 工程化实战",
+          path: "/other/AI/claude-code-2/",
+          children: dynamicSideBar("/other/AI/claude-code-2/"),
+        },
+        {
+          title: "Codex 与 LLM 量化交易实战课",
+          path: "/other/AI/codex-llm/",
+          children: dynamicSideBar("/other/AI/codex-llm/"),
+        },
+        {
+          title: "Harness Agent 脚手架实战课",
+          path: "/other/AI/harness-agent/",
+          children: dynamicSideBar("/other/AI/harness-agent/"),
+        },
+        {
+          title: "Hermes Agent 系统设计与工程落地",
+          path: "/other/AI/hermes-agent/",
+          children: dynamicSideBar("/other/AI/hermes-agent/"),
+        },
+        {
+          title: "上下文治理：AI Agent 系统设计",
+          path: "/other/AI/ai-agent-2/",
+          children: dynamicSideBar("/other/AI/ai-agent-2/"),
+        },
+        {
+          title: "从 0 开始构建 Agent Harness",
+          path: "/other/AI/0-agent-harness/",
+          children: dynamicSideBar("/other/AI/0-agent-harness/"),
         },
       ],
       "/theme/": [
