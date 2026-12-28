@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: install node
-        uses: actions/setup-node@v3.0.0
+        uses: actions/setup-node@v4
         with:
-          node-version: '16.17.0'
+          node-version: '20'
           registry-url: https://registry.npmjs.org
       - name: 全局安装依赖
         run: npm install
