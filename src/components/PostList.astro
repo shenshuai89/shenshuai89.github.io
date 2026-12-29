@@ -1,0 +1,21 @@
+---
+import type { PageMeta } from '../lib/tree';
+import { formatDate } from '../lib/tree';
+
+interface Props {
+  pages: PageMeta[];
+}
+const { pages } = Astro.props;
+---
+
+<div class="post-list">
+  {pages.map((p) => {
+    const d = formatDate(p.date);
+    return (
+      <a class="post-row" href={p.permalink}>
+        <span class="post-title">{p.title}</span>
+        {d && <time class="post-date" datetime={d.iso}>{d.iso}</time>}
+      </a>
+    );
+  })}
+</div>

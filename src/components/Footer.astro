@@ -1,0 +1,90 @@
+---
+import { SITE, SOCIAL } from '../lib/site';
+import { findDir } from '../lib/tree';
+
+const year = new Date().getFullYear();
+
+/** 栏目永久链接（优先用 index.md 的 permalink，同旧站 URL） */
+const dirLink = (rel: string) => {
+  const node = findDir(rel);
+  return node?.indexPage?.permalink ?? `/${rel}/`;
+};
+
+const boardLinks = [
+  { text: '前端技术', href: dirLink('front') },
+  { text: '其它技术', href: dirLink('other') },
+  { text: '专题小册', href: dirLink('theme') },
+  { text: '资源分享', href: dirLink('share') },
+];
+
+const hotLinks = [
+  { text: '极客专栏', href: dirLink('theme/geektime') },
+  { text: '慕课专栏', href: dirLink('theme/mooc') },
+  { text: '面试题集', href: dirLink('theme/interview') },
+  { text: '文章归档', href: '/archives/' },
+];
+
+const resLinks = [
+  { text: 'ming-ui 组件库', href: 'https://shenshuai.me/ming-ui-preview/' },
+  { text: '语雀文档', href: 'https://www.yuque.com/shenshuai89/front' },
+  { text: '掘金主页', href: 'https://juejin.cn/user/1662117314561255/posts' },
+  { text: '关于我', href: '/about/' },
+];
+
+const ICONS: Record<string, string> = {
+  GitHub:
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>',
+  语雀:
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7.5C3 5 5 3 7.5 3h9C19 3 21 5 21 7.5v9c0 2.5-2 4.5-4.5 4.5h-9C5 21 3 19 3 16.5v-9zm5.5 3.2c-.5 2 .2 4.3 2.1 6 .1.1.3.1.4 0 2.8-2.2 4.2-5.4 4-8.5 0-.2-.2-.3-.4-.2-2.7 1-4.8 2.6-6.1 2.7z"/></svg>',
+  掘金:
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14.3l6.8-3.9-2-1.2-4.8 2.8-4.8-2.8-2 1.2 6.8 3.9zm0-12.1L1.6 8.1 12 14.1l10.4-6L12 2.2zM1.6 12l2 1.2 8.4 4.8 8.4-4.8 2-1.2v8c0 .9-.5 1.8-1.3 2.2l-7.5 4.3c-.8.5-1.8.5-2.6 0L3 22.2c-.8-.5-1.4-1.3-1.4-2.2v-8z"/></svg>',
+};
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <img class="brand-logo" src={SITE.avatar} alt="北鸟南游" width="34" height="34" />
+          <span>北鸟<b>南游</b></span>
+        </a>
+        <p>专注 Web 前端学习与总结的个人技术知识库。把零散的知识结构化，把踩过的坑变成路标。</p>
+      </div>
+      <div class="foot-col">
+        <h5>知识板块</h5>
+        {boardLinks.map((l) => (
+          <a href={l.href}>{l.text}</a>
+        ))}
+      </div>
+      <div class="foot-col">
+        <h5>热门入口</h5>
+        {hotLinks.map((l) => (
+          <a href={l.href}>{l.text}</a>
+        ))}
+      </div>
+      <div class="foot-col">
+        <h5>资源链接</h5>
+        {resLinks.map((l) => (
+          <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+            {l.text}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>MIT Licensed · Copyright © 2016–{year} {SITE.author}</span>
+      <div class="foot-social">
+        {SOCIAL.map((s) => (
+          <a href={s.link} target="_blank" rel="noopener noreferrer" title={s.title} aria-label={s.title}>
+            <Fragment set:html={ICONS[s.title] ?? ''} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>

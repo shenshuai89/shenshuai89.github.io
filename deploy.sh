@@ -3,12 +3,12 @@
 # 忽略错误
 set -e
 
-dist_path=docs/.vuepress/dist # 打包生成的文件夹路径
+dist_path=dist # 打包生成的文件夹路径
 # 构建
 npm run build
 
 # 进入待发布的目录
-cd docs/.vuepress/dist
+cd dist
 
 # 发布到自定义域名
 echo 'shenshuai89.github.io' > CNAME

@@ -1,0 +1,21 @@
+---
+import type { Crumb } from '../lib/tree';
+
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="面包屑">
+  {crumbs.map((c, i) => (
+    <>
+      {i > 0 && <span class="sep">/</span>}
+      {c.href && i < crumbs.length - 1 ? (
+        <a href={c.href}>{c.text}</a>
+      ) : (
+        <span class="current">{c.text}</span>
+      )}
+    </>
+  ))}
+</nav>

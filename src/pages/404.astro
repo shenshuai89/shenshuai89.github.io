@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout title="页面不存在">
+  <div class="page-shell" style="text-align:center;padding-top:6rem">
+    <img
+      src={SITE.avatar}
+      alt="北鸟南游"
+      width="96"
+      height="96"
+      style="width:96px;height:96px;border-radius:24px;margin:0 auto 24px;box-shadow:var(--shadow-lg)"
+    />
+    <h1 class="page-title" style="font-size:56px;background:linear-gradient(115deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">
+      404
+    </h1>
+    <p class="page-desc">这只鸟飞过头了——你要找的页面不存在。</p>
+    <a class="btn btn-primary" href="/">飞回首页</a>
+  </div>
+</BaseLayout>

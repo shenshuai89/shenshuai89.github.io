@@ -1,0 +1,22 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{toc.length > 0 && (
+  <nav class="toc-aside" aria-label="文章目录">
+    <div class="toc-title">目 录</div>
+    {toc.map((h) => (
+      <a class={`toc-link lvl-${h.depth}`} href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>
+    ))}
+  </nav>
+)}

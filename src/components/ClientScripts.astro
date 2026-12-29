@@ -1,0 +1,207 @@
+/**
+ * 全站客户端行为（打包为一个小 JS）：
+ * 主题切换 / 移动端菜单 / 导航滚动态 / 代码复制 / 图片灯箱 / TOC 高亮 /
+ * 首页：打字机 / 数字滚动 / 滚动显现 / 时间轴切换 / 回到顶部 / AdSense
+ */
+<script>
+  // ---------- 主题切换 ----------
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+
+  // ---------- 导航滚动态 + 回到顶部 ----------
+  const header = document.getElementById('site-header');
+  const toTop = document.getElementById('to-top');
+  const onScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    header?.classList.toggle('scrolled', y > 10);
+    toTop?.classList.toggle('show', y > 500);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------- 移动端菜单 ----------
+  const menuToggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  menuToggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(!!open));
+  });
+  document.querySelectorAll('.nav-item.has-children > .nav-link').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (window.matchMedia('(max-width: 1023px)').matches) {
+        const item = (e.currentTarget as HTMLElement).parentElement!;
+        if (!item.classList.contains('open')) {
+          e.preventDefault();
+          item.classList.add('open');
+        }
+      }
+    });
+  });
+  nav?.querySelectorAll('a[href]').forEach((el) => {
+    el.addEventListener('click', () => nav.classList.remove('open'));
+  });
+
+  // ---------- 代码块复制 ----------
+  document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.className = 'code-copy';
+    btn.type = 'button';
+    btn.textContent = '复制';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
+        btn.textContent = '已复制';
+        btn.classList.add('done');
+        setTimeout(() => {
+          btn.textContent = '复制';
+          btn.classList.remove('done');
+        }, 1600);
+      } catch {
+        btn.textContent = '失败';
+      }
+    });
+    pre.appendChild(btn);
+  });
+
+  // ---------- 图片灯箱 ----------
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.addEventListener('click', () => box.close());
+  document.body.appendChild(box);
+  document.querySelectorAll('.prose img').forEach((img) => {
+    img.addEventListener('click', () => {
+      box.innerHTML = '';
+      const big = img.cloneNode() as HTMLImageElement;
+      big.style.cursor = 'zoom-out';
+      box.appendChild(big);
+      box.showModal();
+    });
+  });
+
+  // ---------- TOC 滚动高亮 ----------
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+  if (tocLinks.length > 0) {
+    const byId = new Map<string, HTMLAnchorElement>();
+    tocLinks.forEach((a) => byId.set(a.dataset.toc ?? '', a));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            tocLinks.forEach((a) => a.classList.remove('active'));
+            byId.get(en.target.id)?.classList.add('active');
+          }
+        }
+      },
+      { rootMargin: '-15% 0px -70% 0px' }
+    );
+    byId.forEach((_a, id) => {
+      const h = document.getElementById(id);
+      if (h) observer.observe(h);
+    });
+  }
+
+  // ---------- 首页：打字机角色 ----------
+  const roleEl = document.getElementById('role');
+  if (roleEl) {
+    const roles = ['前端开发', 'UI 设计', '大前端 Coder', '知识整理者'];
+    let ri = 0;
+    let ci = 0;
+    let deleting = false;
+    const type = () => {
+      const word = roles[ri];
+      if (!deleting) {
+        roleEl.textContent = word.slice(0, ++ci);
+        if (ci === word.length) {
+          deleting = true;
+          setTimeout(type, 1600);
+          return;
+        }
+      } else {
+        roleEl.textContent = word.slice(0, --ci);
+        if (ci === 0) {
+          deleting = false;
+          ri = (ri + 1) % roles.length;
+        }
+      }
+      setTimeout(type, deleting ? 60 : 110);
+    };
+    setTimeout(type, 800);
+  }
+
+  // ---------- 首页：数字滚动 ----------
+  const countUp = (el: HTMLElement) => {
+    const target = parseInt(el.getAttribute('data-count') ?? '0', 10);
+    const small = el.querySelector('small');
+    const dur = 1400;
+    let start: number | null = null;
+    const step = (ts: number) => {
+      if (start === null) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const val = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      el.childNodes[0].nodeValue = String(val);
+      if (p < 1) requestAnimationFrame(step);
+      else el.childNodes[0].nodeValue = String(target);
+    };
+    requestAnimationFrame(step);
+    void small;
+  };
+
+  let counted = false;
+  const maybeCount = () => {
+    if (counted) return;
+    const first = document.querySelector('.stat');
+    if (first && first.getBoundingClientRect().top < window.innerHeight) {
+      counted = true;
+      document.querySelectorAll<HTMLElement>('.stat .num[data-count]').forEach(countUp);
+    }
+  };
+  window.addEventListener('scroll', maybeCount, { passive: true });
+  maybeCount();
+
+  // ---------- 滚动显现 ----------
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    (el as HTMLElement).style.transitionDelay = `${(i % 4) * 60}ms`;
+    io.observe(el);
+  });
+
+  // ---------- 首页：时间轴切换 ----------
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tl-tab');
+  const tlWork = document.getElementById('tl-work');
+  const tlEdu = document.getElementById('tl-edu');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.dataset.tl;
+      if (tlWork) tlWork.hidden = key !== 'work';
+      if (tlEdu) tlEdu.hidden = key !== 'edu';
+    });
+  });
+
+  // ---------- Google AdSense ----------
+  try {
+    (window.adsbygoogle = (window as any).adsbygoogle || []);
+    document.querySelectorAll('.adsbygoogle').forEach(() => {
+      (window as any).adsbygoogle.push({});
+    });
+  } catch {}
+</script>

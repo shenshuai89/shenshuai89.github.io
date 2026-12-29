@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getAllPages } from '../lib/tree';
+
+const pages = getAllPages();
+
+const byYear = new Map<number, typeof pages>();
+for (const p of pages) {
+  const y = p.date ? Number(p.date.slice(0, 4)) : 0;
+  const list = byYear.get(y) ?? [];
+  list.push(p);
+  byYear.set(y, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout title="归档">
+  <div class="page-shell">
+    <h1 class="page-title rise rise-1">归档</h1>
+    <p class="page-desc rise rise-2">共 {pages.length} 篇内容，按年份倒序排列。</p>
+
+    {years.map((y) => (
+      <section class="year-block">
+        <div class="year-num">
+          {y > 0 ? y : '更早'}
+          <small>{byYear.get(y)!.length} 篇</small>
+        </div>
+        <div>
+          <PostList pages={byYear.get(y)!} />
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

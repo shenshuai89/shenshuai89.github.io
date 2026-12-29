@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { getAllPages } from '../lib/tree';
+
+const total = getAllPages().length;
+---
+
+<BaseLayout title="搜索" description={`在${SITE.title}中搜索文章`}>
+  <div class="page-shell">
+    <h1 class="page-title rise rise-1">搜索</h1>
+    <p class="page-desc rise rise-2">全站 {total} 篇文章全文检索。</p>
+
+    <div class="search-box rise rise-3">
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+      </svg>
+      <input
+        class="search-input"
+        id="search-input"
+        type="search"
+        placeholder="输入关键词，如：Promise、闭包、Agent…"
+        autocomplete="off"
+        autofocus
+      />
+    </div>
+
+    <div class="search-meta" id="search-meta" aria-live="polite"></div>
+    <div id="search-results"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById('search-input') as HTMLInputElement;
+    const metaEl = document.getElementById('search-meta')!;
+    const resultsEl = document.getElementById('search-results')!;
+
+    let pagefind: any = null;
+    let loadPromise: Promise<any> | null = null;
+    let debounceTimer: number | undefined;
+
+    // 变量形式的动态 import：rollup 无法静态分析，保留为运行时加载（pagefind 索引构建后才存在）
+    const PAGEFIND_URL = '/pagefind/pagefind.js';
+    const loadPagefind = () =>
+      loadPromise ??
+      (loadPromise = import(/* @vite-ignore */ PAGEFIND_URL)
+        .then((m: any) => {
+          pagefind = m;
+          metaEl.textContent = '搜索就绪';
+        })
+        .catch(() => {
+          metaEl.textContent = '搜索索引仅在构建后的站点中可用（npm run build && npm run preview）';
+        }));
+
+    loadPagefind();
+
+    async function runSearch(q: string) {
+      if (!pagefind || !q.trim()) {
+        resultsEl.innerHTML = '';
+        metaEl.textContent = q ? '' : '';
+        return;
+      }
+      const search = await pagefind.search(q);
+      const top = search.results.slice(0, 20);
+      const data = await Promise.all(top.map((r: any) => r.data()));
+      metaEl.textContent = `找到 ${search.results.length} 条结果`;
+
+      resultsEl.innerHTML = data
+        .map(
+          (d: any) => `
+          <article class="search-result">
+            <h3><a href="${d.url}">${d.meta?.title ?? d.url}</a></h3>
+            <p class="excerpt">${d.excerpt}</p>
+          </article>`
+        )
+        .join('');
+    }
+
+    input?.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => runSearch(input.value.trim()), 220);
+    });
+  </script>
+</BaseLayout>

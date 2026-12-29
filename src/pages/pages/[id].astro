@@ -1,0 +1,79 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Toc from '../../components/Toc.astro';
+import { SITE, DIR_LABELS } from '../../lib/site';
+import { breadcrumbs, formatDate, getAllPages } from '../../lib/tree';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs');
+  return entries
+    .filter((e) => typeof e.data.permalink === 'string' && e.data.permalink.startsWith('/pages/'))
+    .map((entry) => ({
+      params: { id: (entry.data.permalink as string).replace(/^\/pages\//, '').replace(/\/$/, '') },
+      props: { entry },
+    }));
+}
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+// 从目录树补充元信息（所在目录等）
+const meta = getAllPages().find((p) => p.permalink === entry.data.permalink);
+const title = (entry.data.title as string) || meta?.title || '未命名';
+const date = formatDate(meta?.date ?? (entry.data.date as string));
+const dir = meta?.dir ?? '';
+const dirLabel = dir
+  ? DIR_LABELS[dir.split('/').pop() ?? ''] ?? dir.split('/').pop() ?? ''
+  : '';
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished: date?.iso,
+  author: { '@type': 'Person', name: SITE.author, url: SITE.authorLink },
+  inLanguage: 'zh-CN',
+});
+---
+
+<BaseLayout title={title}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <div class="page-shell">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <Breadcrumb crumbs={breadcrumbs(dir)} />
+          <h1 class="article-title">{title}</h1>
+          <div class="article-meta">
+            {date && (
+              <span>
+                发布于 <time datetime={date.iso} data-pagefind-meta="date">{date.zh}</time>
+              </span>
+            )}
+            <span class="dot" aria-hidden="true"></span>
+            <span>{SITE.author}</span>
+            {dirLabel && (
+              <>
+                <span class="dot" aria-hidden="true"></span>
+                <a class="chip" href={`/${dir}/`}>{dirLabel}</a>
+              </>
+            )}
+          </div>
+        </header>
+
+        <div class="prose" data-pagefind-body>
+          <Content />
+        </div>
+      </article>
+
+      <Toc headings={headings} />
+    </div>
+  </div>
+</BaseLayout>

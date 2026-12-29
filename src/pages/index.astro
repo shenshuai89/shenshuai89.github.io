@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { findDir, getAllPages } from '../lib/tree';
+
+const allPages = getAllPages();
+const total = allPages.length;
+
+const geektime = findDir('theme/geektime');
+const mooc = findDir('theme/mooc');
+const columnCount = (geektime?.count ?? 0) + (mooc?.count ?? 0);
+const boardCount = ['front', 'other', 'theme', 'share'].length;
+const yearsExp = new Date().getFullYear() - 2015;
+
+interface Chip {
+  label: string;
+  count: number;
+  href: string;
+}
+
+const chip = (rel: string, label: string): Chip | null => {
+  const node = findDir(rel);
+  if (!node) return null;
+  return { label, count: node.count, href: node.indexPage?.permalink ?? `/${rel}/` };
+};
+
+interface Category {
+  rel: string;
+  title: string;
+  desc: string;
+  gradient: string;
+  icon: string;
+  chips: (Chip | null)[];
+}
+
+const CATEGORIES: Category[] = [
+  {
+    rel: 'front',
+    title: '前端技术',
+    desc: '从原生 JS 到现代框架的工程化实践',
+    gradient: 'linear-gradient(135deg,#0d9488,#14b8a6)',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    chips: [
+      chip('front/javascript/js', 'JavaScript'),
+      chip('front/javascript/vue', 'Vue'),
+      chip('front/javascript/react', 'React'),
+      chip('front/javascript/node', 'Node'),
+      chip('front/javascript/nextjs', 'Next.js'),
+      chip('front/interface/css', 'CSS'),
+      chip('front/interface/html', 'HTML'),
+    ],
+  },
+  {
+    rel: 'other',
+    title: '其它技术',
+    desc: '计算机基础、后端、数据库与运维工具',
+    gradient: 'linear-gradient(135deg,#b8860b,#d4a72c)',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+    chips: [
+      chip('other/computer', '计算机基础'),
+      chip('other/backend', '后端语言'),
+      chip('other/mysql', 'MySQL'),
+      chip('other/linux', 'Linux'),
+      chip('other/tool', '开发工具'),
+    ],
+  },
+  {
+    rel: 'theme',
+    title: '专题小册',
+    desc: '面试、算法、图形学与付费专栏系统精读',
+    gradient: 'linear-gradient(135deg,#0f766e,#0d9488)',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    chips: [
+      chip('theme/geektime', '极客专栏'),
+      chip('theme/mooc', '慕课专栏'),
+      chip('theme/interview', '面试相关'),
+      chip('theme/graphics', '图形学入门'),
+      chip('theme/algorithm', '入门算法'),
+    ],
+  },
+  {
+    rel: 'share',
+    title: '资源分享',
+    desc: '技术之外，电影、英语、健康与生活',
+    gradient: 'linear-gradient(135deg,#c2410c,#ea580c)',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    chips: [
+      chip('share/movie', '电影资源'),
+      chip('share/children', '儿童动漫'),
+      chip('share/english', '英文'),
+      chip('share/chess', '棋牌益智'),
+      chip('share/gender', '两性知识'),
+      chip('share/healthy', '健康知识'),
+    ],
+  },
+];
+
+const FEATURED = [
+  {
+    href: '/pages/15a4db/',
+    no: '290',
+    tag: '极客专栏',
+    title: 'AI 大模型系统实战',
+    desc: '掌握生产级 AI 系统研发能力，玩转开源工具定制智能助手，洞察大模型工程方法。',
+  },
+  {
+    href: '/pages/acf238/',
+    no: '326',
+    tag: '极客专栏',
+    title: 'AI 原生开发工作流实战',
+    desc: '围绕 AI 编程构建高效开发工作流，把大模型真正嵌入日常研发链路。',
+  },
+  {
+    href: '/pages/4c48d9/',
+    no: '230',
+    tag: '极客专栏',
+    title: '玩转 Vue3 全家桶',
+    desc: 'Composition API、响应式原理与生态实践，系统掌握 Vue3 现代化开发。',
+  },
+  {
+    href: '/pages/273f7e/',
+    no: '264',
+    tag: '极客专栏',
+    title: 'JavaScript 进阶实战课',
+    desc: '从语言机制到工程落地，打通 JS 进阶路径，写出更稳健可维护的代码。',
+  },
+  {
+    href: '/pages/66dd72/',
+    no: '098',
+    tag: '极客专栏',
+    title: '设计模式之美',
+    desc: '用真实场景拆解经典设计模式，建立面向对象与抽象的设计直觉。',
+  },
+  {
+    href: '/pages/d3d853/',
+    no: 'TOOL',
+    tag: '工具实践',
+    title: '为 Claude Code 接入国产大模型',
+    desc: '实操指南：把国产大模型接入 Claude Code 命令行，打造本地 AI 编程搭档。',
+  },
+];
+---
+
+<BaseLayout title={SITE.title}>
+  <!-- ======== Hero ======== -->
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="hero-glow"></div>
+      <div class="hero-glow g2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow rise rise-1"><span class="dot"></span> 个人技术知识库 · 持续更新中</span>
+      <h1 class="rise rise-2">你好，我是 <span class="grad">北鸟南游</span></h1>
+      <div class="role-line rise rise-3">一名专注 <span class="role" id="role">前端开发</span></div>
+      <p class="hero-sub rise rise-3">
+        北方的一只小小鸟，目前在南方城市飘游。从界面设计到前端工程，沉淀了 {total}
+        篇技术笔记 —— 覆盖 JavaScript 全家桶、计算机基础、后端与算法，愿与你一起把知识结构化。
+      </p>
+      <div class="hero-cta rise rise-4">
+        <a class="btn btn-primary" href="#knowledge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          浏览知识库
+        </a>
+        <a class="btn btn-ghost" href="/about/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+          关于我
+        </a>
+      </div>
+      <div class="hero-meta rise rise-4">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg>{total} 篇笔记</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>{columnCount} 篇专栏精读</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>自 2016 持续维护</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== 统计 ======== -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal"><div class="num" data-count={total}>0</div><div class="label">技术笔记总数</div></div>
+        <div class="stat reveal"><div class="num" data-count={columnCount}>0</div><div class="label">极客 / 慕课专栏</div></div>
+        <div class="stat reveal"><div class="num" data-count={boardCount}>0</div><div class="label">大知识板块</div></div>
+        <div class="stat reveal"><div class="num" data-count={yearsExp}>0<small>+ 年</small></div><div class="label">行业开发经验</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 广告：首屏下方 ======== -->
+  <section class="ad-slot">
+    <span class="ad-label">广告 · Advertisement</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle" style="display:block" data-ad-client={SITE.adsenseClient} data-ad-slot="3620184722" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </section>
+
+  <!-- ======== 知识地图 ======== -->
+  <section class="sec" id="knowledge">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Knowledge Map</span>
+        <h2>四大板块，结构化的知识地图</h2>
+        <p>每一篇笔记都来自真实学习与工程实践。点击任意标签即可直达对应分类的完整目录。</p>
+      </div>
+      <div class="cat-grid">
+        {CATEGORIES.map((cat) => {
+          const node = findDir(cat.rel);
+          return (
+            <article class="cat reveal">
+              <div class="cat-top">
+                <div class="cat-ico" style={`background:${cat.gradient}`}>
+                  <Fragment set:html={cat.icon} />
+                </div>
+                <div>
+                  <h3>{cat.title}</h3>
+                  <div class="cat-desc">{cat.desc}</div>
+                </div>
+                <span class="cat-count">{node?.count ?? 0} 篇</span>
+              </div>
+              <div class="chips">
+                {cat.chips.filter(Boolean).map((c) => (
+                  <a class="chip" href={(c as Chip).href}>{(c as Chip).label} <b>{(c as Chip).count}</b></a>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 精选专栏 ======== -->
+  <section class="sec sec-soft" id="featured">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="kicker">Featured Reads</span>
+        <h2>精选专栏与热门笔记</h2>
+        <p>从大模型实战到前端工程化，这些是阅读量最高、干货密度最大的内容。</p>
+      </div>
+      <div class="feat-grid">
+        {FEATURED.map((f) => (
+          <a class="feat reveal" href={f.href}>
+            <div class="feat-tag"><span class="tag-no">{f.no}</span> {f.tag}</div>
+            <h4>{f.title}</h4>
+            <p>{f.desc}</p>
+            <span class="feat-go">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 广告：内容中段 ======== -->
+  <section class="ad-slot">
+    <span class="ad-label">广告 · Advertisement</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle" style="display:block" data-ad-client={SITE.adsenseClient} data-ad-slot="7118228990" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </section>
+
+  <!-- ======== 成长经历 ======== -->
+  <section class="sec" id="journey">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="kicker">Journey</span>
+        <h2>从界面设计到前端工程</h2>
+        <p>横跨金融、保险、人力资源与互联网直播多个行业，一路把设计与代码拧成一根绳。</p>
+      </div>
+      <div class="tl-tabs reveal">
+        <button class="tl-tab active" data-tl="work" type="button">工作履历</button>
+        <button class="tl-tab" data-tl="edu" type="button">求学经历</button>
+      </div>
+      <div class="tl reveal" id="tl-work">
+        <div class="tl-item"><div class="tl-time">2023 — 至今</div><h4>互联网视频直播公司</h4><p>负责直播相关前端业务，深耕高并发场景下的性能优化与复杂交互体验。</p></div>
+        <div class="tl-item"><div class="tl-time">2019 — 2023</div><h4>互联网创业公司 · e 人力资源系统</h4><p>主导 HR SaaS 前端架构，从 0 到 1 搭建组件库与工程化体系。</p></div>
+        <div class="tl-item"><div class="tl-time">2016 — 2019</div><h4>中国太平洋保险 CPIC</h4><p>参与保险核心业务系统前端开发，沉淀企业级表单与流程交互方案。</p></div>
+        <div class="tl-item"><div class="tl-time">2015 — 2016</div><h4>互联网金融</h4><p>入行起点，在金融产品中打磨对数据展示与用户体验的敏感度。</p></div>
+      </div>
+      <div class="tl reveal" id="tl-edu" hidden>
+        <div class="tl-item"><div class="tl-time">2016 — 2018</div><h4>郑州大学 · 计算机科学与技术</h4><p>系统补齐计算机科学基础，为后续工程化与架构思维打下根基。</p></div>
+        <div class="tl-item"><div class="tl-time">2008 — 2010</div><h4>河南理工大学 · 软件学院</h4><p>学习多媒体交互设计与软件开发，从这里爱上界面与交互。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 关于 ======== -->
+  <section class="sec sec-soft" id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">About</span>
+        <h2>设计感与工程力的结合</h2>
+        <p>不只是写代码的人 —— 早期从事界面设计，让我对页面布局与交互细节始终保持敏感。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="a-ico" style="background:linear-gradient(135deg,#0d9488,#14b8a6)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h4>前端工程师</h4>
+          <p>曾在电商、保险、金融、互联网直播等多行业任职高级开发。关注技术，也关注用户体验与设计，确保最终产品真正满足用户需求。</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="a-ico" style="background:linear-gradient(135deg,#b8860b,#d4a72c)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a10 10 0 1 1 0-20 8 8 0 0 1 0 16h-1a1 1 0 0 0-1 1v1z"/></svg>
+          </div>
+          <h4>UI 设计师</h4>
+          <p>大学学习多媒体交互设计，毕业早期负责网页与移动应用界面。这段经历让现在的前端开发对布局、图形与交互细节格外敏锐。</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="a-ico" style="background:linear-gradient(135deg,#c2410c,#ea580c)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h4>我的家庭</h4>
+          <p>幸福的三口之家是一切的基础。感谢爱人的辛劳付出与包容理解，是事业向前的动力；还有一个活泼机灵的小家伙，让生活充满惊喜。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

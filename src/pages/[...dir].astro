@@ -1,0 +1,85 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import PostList from '../components/PostList.astro';
+import { breadcrumbs, findDir, flattenDirs, type DirNode } from '../lib/tree';
+
+export async function getStaticPaths() {
+  return flattenDirs().map((node) => ({
+    params: { dir: node.relPath },
+    props: { node },
+  }));
+}
+
+interface Props {
+  node: DirNode;
+}
+
+const { node } = Astro.props;
+
+// 目录的 index.md 作为栏目简介渲染
+let Intro: any = null;
+if (node.indexPage) {
+  const entries = await getCollection('docs');
+  const intro = entries.find((e) => e.data.permalink === node.indexPage!.permalink);
+  if (intro) Intro = (await render(intro)).Content;
+}
+
+const crumbs = breadcrumbs(node.relPath);
+---
+
+<BaseLayout title={`${node.label} · 栏目`}>
+  <div class="page-shell">
+    <Breadcrumb crumbs={crumbs} />
+    <h1 class="page-title">{node.label}</h1>
+    <p class="page-desc">
+      共 <strong style="color:var(--accent)">{node.count}</strong> 篇内容
+      {node.children.length > 0 && `，含 ${node.children.length} 个子栏目`}
+    </p>
+
+    {
+      Intro && (
+        <section style="margin-bottom:2.5rem">
+          <div class="prose">
+            <Intro />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      node.children.length > 0 && (
+        <section class="home-section" style="padding-top:0">
+          <div class="section-head">
+            <h2 style="font-size:1.2rem">子栏目</h2>
+          </div>
+          <div class="dir-grid">
+            {node.children.map((c) => (
+              <a class="dir-card" href={`/${c.relPath}/`}>
+                <h3>
+                  {c.label}
+                  <span class="count">{c.count}</span>
+                </h3>
+                <p>{c.pages.length > 0 ? `${c.pages.length} 篇直接内容` : '查看全部'}</p>
+                <span class="arrow">进入 →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      node.pages.length > 0 && (
+        <section class="home-section" style="padding-top:1rem">
+          <div class="section-head">
+            <h2 style="font-size:1.2rem">本栏文章</h2>
+            <a class="more" href="/archives/">全部归档 →</a>
+          </div>
+          <PostList pages={node.pages} />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
