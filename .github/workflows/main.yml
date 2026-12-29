@@ -1,4 +1,4 @@
-# 定义 Workflow 的名字
+# 同步更新blog
 name: 同步更新blog
 
 # 定义 Workflow 的触发器；合并主分支后，执行打包
@@ -12,9 +12,9 @@ jobs:
     name: deploy to shenshuai89.github.io
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: install node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           registry-url: https://registry.npmjs.org
@@ -23,7 +23,7 @@ jobs:
       - name: build打包构建
         run: npm run build
       - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4.2.2
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           REPOSITORY_NAME: shenshuai89/shenshuai89.github.io
