@@ -137,6 +137,118 @@
     );
   }
 
+  // ---------- 长列表分页（每页 20/50/100，默认 50；条数存 localStorage，页码写进 URL） ----------
+  const PER_ALLOWED = [20, 50, 100];
+  const initPager = (scope: HTMLElement, rows: HTMLElement[]) => {
+    const pager = scope.querySelector<HTMLElement>('.list-pager');
+    const info = scope.querySelector<HTMLElement>('.pager-info');
+    const pagesBox = scope.querySelector<HTMLElement>('.pager-pages');
+    const prev = scope.querySelector<HTMLButtonElement>('.pager-prev');
+    const next = scope.querySelector<HTMLButtonElement>('.pager-next');
+    const select = scope.querySelector<HTMLSelectElement>('.pager-per-select');
+    if (!pager || !info || !pagesBox || !prev || !next || !select || rows.length === 0) return;
+
+    const total = rows.length;
+    const unit = pager.dataset.unit || '篇';
+    let per = Number(select.value) || 50;
+    const qs = new URLSearchParams(location.search);
+    const perFromUrl = Number(qs.get('per'));
+    let perSaved = 0;
+    try {
+      perSaved = Number(localStorage.getItem('list-per'));
+    } catch {}
+    if (PER_ALLOWED.includes(perFromUrl)) per = perFromUrl;
+    else if (PER_ALLOWED.includes(perSaved)) per = perSaved;
+    let page = Math.max(1, Number(qs.get('page')) || 1);
+
+    const totalPages = () => Math.max(1, Math.ceil(total / per));
+
+    const apply = (scroll: boolean) => {
+      const pages = totalPages();
+      page = Math.min(Math.max(1, page), pages);
+      const start = (page - 1) * per;
+      const end = Math.min(start + per, total);
+      rows.forEach((r, i) => {
+        r.hidden = i < start || i >= end;
+      });
+      info.textContent = `共 ${total} ${unit} · 第 ${start + 1}-${end} 条`;
+      // 页码按钮：1 … 前后各一页 … 末页
+      pagesBox.innerHTML = '';
+      const numBtn = (n: number) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pager-btn pager-page';
+        b.textContent = String(n);
+        if (n === page) {
+          b.classList.add('cur');
+          b.setAttribute('aria-current', 'page');
+        } else {
+          b.addEventListener('click', () => {
+            page = n;
+            apply(true);
+          });
+        }
+        pagesBox.appendChild(b);
+      };
+      const ellipsis = () => {
+        const el = document.createElement('span');
+        el.className = 'pager-ellipsis';
+        el.textContent = '…';
+        pagesBox.appendChild(el);
+      };
+      numBtn(1);
+      if (page > 3) ellipsis();
+      for (let i = Math.max(2, page - 1); i <= Math.min(pages - 1, page + 1); i++) numBtn(i);
+      if (page < pages - 2) ellipsis();
+      if (pages > 1) numBtn(pages);
+      prev.disabled = page <= 1;
+      next.disabled = page >= pages;
+      select.value = String(per);
+      const u = new URL(location.href);
+      u.searchParams.set('per', String(per));
+      u.searchParams.set('page', String(page));
+      history.replaceState(null, '', u);
+      if (scroll) scope.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    prev.addEventListener('click', () => {
+      page--;
+      apply(true);
+    });
+    next.addEventListener('click', () => {
+      page++;
+      apply(true);
+    });
+    select.addEventListener('change', () => {
+      const v = Number(select.value);
+      if (!PER_ALLOWED.includes(v)) return;
+      per = v;
+      page = 1;
+      try {
+        localStorage.setItem('list-per', String(per));
+      } catch {}
+      apply(false);
+    });
+    apply(false);
+  };
+
+  // 文章列表（PostList）
+  document.querySelectorAll<HTMLElement>('.post-list-wrap.paginated').forEach((wrap) => {
+    initPager(wrap, Array.from(wrap.querySelectorAll<HTMLElement>('.post-row')));
+  });
+  // 栏目简介里的长清单（整段只有一条链接的 <p>）同样分页
+  document.querySelectorAll<HTMLElement>('.intro-paginated').forEach((scope) => {
+    const rows = Array.from(scope.querySelectorAll<HTMLElement>('.intro-prose > p')).filter((p) => {
+      const a = p.querySelector(':scope > a[href]');
+      return (
+        !!a &&
+        p.children.length === 1 &&
+        (p.textContent ?? '').trim() === (a as HTMLElement).textContent?.trim()
+      );
+    });
+    initPager(scope, rows);
+  });
+
   // ---------- 首页：打字机角色 ----------
   const roleEl = document.getElementById('role');
   if (roleEl) {

@@ -2,8 +2,9 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import Pager from '../components/Pager.astro';
 import PostList from '../components/PostList.astro';
-import { breadcrumbs, findDir, flattenDirs, type DirNode } from '../lib/tree';
+import { breadcrumbs, countLinkLines, findDir, flattenDirs, type DirNode } from '../lib/tree';
 
 export async function getStaticPaths() {
   return flattenDirs().map((node) => ({
@@ -27,6 +28,15 @@ if (node.indexPage) {
 }
 
 const crumbs = breadcrumbs(node.relPath);
+
+// 简介若是“整行一条链接”的清单（课程目录类页面就长这样），超过 20 条同样分页
+const introEntries = node.indexPage ? countLinkLines(node.indexPage.relPath) : 0;
+const introPaginated = introEntries > 20;
+
+// 本栏文章只列最新的 10 条（node.pages 已按日期倒序），更多内容看简介的 index 菜单
+const RECENT_LIMIT = 10;
+const recentPages = node.pages.slice(0, RECENT_LIMIT);
+const showRecentMore = node.pages.length > RECENT_LIMIT && !!Intro;
 ---
 
 <BaseLayout title={`${node.label} · 栏目`}>
@@ -40,10 +50,11 @@ const crumbs = breadcrumbs(node.relPath);
 
     {
       Intro && (
-        <section style="margin-bottom:2.5rem">
-          <div class="prose">
+        <section id="intro-menu" class:list={[{ 'intro-paginated': introPaginated }]} style="margin-bottom:2.5rem">
+          <div class="prose intro-prose">
             <Intro />
           </div>
+          {introPaginated && <Pager unit="条" />}
         </section>
       )
     }
@@ -77,7 +88,10 @@ const crumbs = breadcrumbs(node.relPath);
             <h2 style="font-size:1.2rem">本栏文章</h2>
             <a class="more" href="/archives/">全部归档 →</a>
           </div>
-          <PostList pages={node.pages} />
+          <PostList pages={recentPages} />
+          {showRecentMore && (
+            <a class="more-btn" href="#intro-menu">查看更多</a>
+          )}
         </section>
       )
     }

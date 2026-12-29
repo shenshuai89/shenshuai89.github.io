@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** 计数单位（篇 / 条 / 门），信息行显示“共 N <unit>” */
+  unit?: string;
+}
+
+const { unit = '篇' } = Astro.props;
+
+/** 每页条数选项，默认 50；与服务端预隐藏逻辑（PostList）保持一致 */
+const PER_OPTIONS = [20, 50, 100];
+const DEFAULT_PER = 50;
+---
+
+<nav class="list-pager" aria-label="内容列表分页" data-unit={unit}>
+  <span class="pager-info"></span>
+  <div class="pager-nav">
+    <button class="pager-btn pager-prev" type="button" aria-label="上一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <div class="pager-pages"></div>
+    <button class="pager-btn pager-next" type="button" aria-label="下一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+  <label class="pager-per">
+    每页
+    <select class="pager-per-select">
+      {PER_OPTIONS.map((n) => (
+        <option value={n} selected={n === DEFAULT_PER}>{n}</option>
+      ))}
+    </select>
+    条
+  </label>
+</nav>

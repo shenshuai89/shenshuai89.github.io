@@ -1,21 +1,32 @@
 ---
 import type { PageMeta } from '../lib/tree';
 import { formatDate } from '../lib/tree';
+import Pager from './Pager.astro';
 
 interface Props {
   pages: PageMeta[];
 }
+
 const { pages } = Astro.props;
+
+/** 列表超过 20 条启用分页：每页 20/50/100，默认 50（客户端切换，不额外生成路由） */
+const PAGER_THRESHOLD = 20;
+const DEFAULT_PER = 20;
+const paginated = pages.length > PAGER_THRESHOLD;
 ---
 
-<div class="post-list">
-  {pages.map((p) => {
-    const d = formatDate(p.date);
-    return (
-      <a class="post-row" href={p.permalink}>
-        <span class="post-title">{p.title}</span>
-        {d && <time class="post-date" datetime={d.iso}>{d.iso}</time>}
-      </a>
-    );
-  })}
+<div class:list={['post-list-wrap', { paginated }]}>
+  <div class="post-list">
+    {pages.map((p, i) => {
+      const d = formatDate(p.date);
+      return (
+        <a class="post-row" href={p.permalink} hidden={paginated && i >= DEFAULT_PER}>
+          <span class="post-title">{p.title}</span>
+          {d && <time class="post-date" datetime={d.iso}>{d.iso}</time>}
+        </a>
+      );
+    })}
+  </div>
+
+  {paginated && <Pager />}
 </div>

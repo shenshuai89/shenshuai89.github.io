@@ -965,6 +965,102 @@ button {
   white-space: nowrap;
 }
 
+/* ---------- 长列表分页器 ---------- */
+.post-row[hidden],
+.intro-prose > p[hidden] { display: none; } /* hidden 属性要压过作者样式 */
+
+.post-list-wrap.paginated,
+.intro-paginated { scroll-margin-top: 96px; }
+
+.list-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.pager-info { font-family: var(--font-mono); font-size: 12.5px; }
+
+.pager-nav { display: flex; align-items: center; gap: 5px; }
+.pager-pages { display: flex; align-items: center; gap: 5px; }
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.pager-btn svg { width: 15px; height: 15px; }
+
+.pager-btn:hover:not(:disabled):not(.cur) { color: var(--accent); border-color: var(--accent); }
+
+.pager-btn:disabled { opacity: 0.35; cursor: default; }
+
+.pager-btn.cur {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: default;
+}
+
+.pager-ellipsis { padding: 0 2px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.pager-per { display: flex; align-items: center; gap: 6px; }
+
+.pager-per-select {
+  appearance: none;
+  padding: 5px 24px 5px 10px;
+  background: var(--bg-elev)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3aca8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 6px center / 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.pager-per-select:focus-visible { outline: none; border-color: var(--accent); }
+
+/* ---------- 查看更多（本栏文章只列最新 10 条，更多去看简介的 index 菜单） ---------- */
+.more-btn {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 8px 24px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-size: 13px;
+  transition: color 0.2s, border-color 0.2s, transform 0.25s;
+}
+
+.more-btn:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+#intro-menu { scroll-margin-top: 90px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 /* ---------- 栏目卡（列表页用） ---------- */
 .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 16px; }
 

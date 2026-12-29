@@ -151,6 +151,22 @@ export function flattenDirs(): DirNode[] {
   return out;
 }
 
+/** 数一篇 md 里“整行只有一条链接”的清单条目数（目录 index.md 的课程清单就长这样），用于简介长清单分页 */
+export function countLinkLines(relPath: string): number {
+  const abs = path.join(DOCS_ROOT, relPath);
+  let raw: string;
+  try {
+    raw = fs.readFileSync(abs, 'utf8');
+  } catch {
+    return 0;
+  }
+  let n = 0;
+  for (const line of raw.split(/\r?\n/)) {
+    if (/^\[[^\]]*\]\([^)]+\)$/.test(line.trim())) n++;
+  }
+  return n;
+}
+
 export interface Crumb {
   text: string;
   href: string | null;
