@@ -137,7 +137,7 @@
     );
   }
 
-  // ---------- 长列表分页（每页 20/50/100，默认 50；条数存 localStorage，页码写进 URL） ----------
+  // ---------- 长列表分页（每页 20/50/100，默认 20；条数存 localStorage，页码写进 URL） ----------
   const PER_ALLOWED = [20, 50, 100];
   const initPager = (scope: HTMLElement, rows: HTMLElement[]) => {
     const pager = scope.querySelector<HTMLElement>('.list-pager');
@@ -150,7 +150,7 @@
 
     const total = rows.length;
     const unit = pager.dataset.unit || '篇';
-    let per = Number(select.value) || 50;
+    let per = Number(select.value) || 20;
     const qs = new URLSearchParams(location.search);
     const perFromUrl = Number(qs.get('per'));
     let perSaved = 0;

@@ -6,9 +6,9 @@ interface Props {
 
 const { unit = '篇' } = Astro.props;
 
-/** 每页条数选项，默认 50；与服务端预隐藏逻辑（PostList）保持一致 */
+/** 每页条数选项，默认 20；与服务端预隐藏逻辑（PostList）保持一致 */
 const PER_OPTIONS = [20, 50, 100];
-const DEFAULT_PER = 50;
+const DEFAULT_PER = 20;
 ---
 
 <nav class="list-pager" aria-label="内容列表分页" data-unit={unit}>

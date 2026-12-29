@@ -9,7 +9,7 @@ interface Props {
 
 const { pages } = Astro.props;
 
-/** 列表超过 20 条启用分页：每页 20/50/100，默认 50（客户端切换，不额外生成路由） */
+/** 列表超过 20 条启用分页：每页 20/50/100，默认 20（客户端切换，不额外生成路由） */
 const PAGER_THRESHOLD = 20;
 const DEFAULT_PER = 20;
 const paginated = pages.length > PAGER_THRESHOLD;
