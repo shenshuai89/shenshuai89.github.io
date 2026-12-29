@@ -11,7 +11,7 @@ export const SITE = {
   /** 博客创建年份 */
   startYear: 2018,
   /** 百度统计 hm.js 的站点 ID */
-  baiduTongjiId: '009ff1e3b6759ec88dff629149967382',
+  baiduTongjiId: 'f7ce19a32e98c313d39ee86e8ea14189',
   /** Google AdSense client ID */
   adsenseClient: 'ca-pub-7102294115613821',
 };
