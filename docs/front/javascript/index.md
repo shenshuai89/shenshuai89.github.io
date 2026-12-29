@@ -21,7 +21,7 @@ author:
 
 [exports和module.exports以及export的区别](./js/exports和module.exports以及export的区别.md)
 
-[JavaScript防抖和节流](./js防抖和节流.md)
+[JavaScript防抖和节流](./js/JavaScript防抖和节流.md)
 
 [js运行过程分析](./js/js运行过程分析.md)
 

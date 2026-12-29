@@ -15,7 +15,7 @@ author:
 # js原生
 
 - [33个非常实用的JavaScript一行代码](./33个非常实用的JavaScript一行代码.md)
-- [你不知道的JavaScript上](./你不知道的JavaScript上.md)
+- [你不知道的JavaScript(上)](./你不知道的JavaScript%28上%29.md)
 - [js函数的防抖和节流](./JavaScript防抖和节流.md)
 - [JavaScript数组遍历方法](./JavaScript数组遍历的方法.md)
 - [js运行过程分析](./js运行过程分析.md)

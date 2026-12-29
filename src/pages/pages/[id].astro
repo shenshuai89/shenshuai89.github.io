@@ -3,8 +3,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Toc from '../../components/Toc.astro';
+import AlbumSidebar from '../../components/AlbumSidebar.astro';
 import { SITE, DIR_LABELS } from '../../lib/site';
-import { breadcrumbs, formatDate, getAllPages } from '../../lib/tree';
+import { breadcrumbs, findDir, formatDate, getAllPages } from '../../lib/tree';
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
@@ -32,6 +33,11 @@ const dirLabel = dir
   ? DIR_LABELS[dir.split('/').pop() ?? ''] ?? dir.split('/').pop() ?? ''
   : '';
 
+// AI 专栏文章（docs/other/AI/<专辑>/）左侧挂当前专辑的目录
+const album = dir.startsWith('other/AI/') ? findDir(dir) : null;
+const hasAlbum = !!album && album.pages.length > 0;
+const currentPermalink = (entry.data.permalink as string) || meta?.permalink || '';
+
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -46,7 +52,9 @@ const jsonLd = JSON.stringify({
   <script type="application/ld+json" set:html={jsonLd} />
 
   <div class="page-shell">
-    <div class="article-layout">
+    <div class={`article-layout${hasAlbum ? ' with-album' : ''}`}>
+      {hasAlbum && album && <AlbumSidebar album={album} current={currentPermalink} />}
+
       <article>
         <header class="article-header">
           <Breadcrumb crumbs={breadcrumbs(dir)} />

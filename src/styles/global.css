@@ -272,6 +272,19 @@ button {
 .icon-btn:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
 .icon-btn svg { width: 18px; height: 18px; }
 
+/* 暗色模式下主题切换按钮反转为亮色（太阳图标压在亮底上更直观） */
+[data-theme='dark'] #theme-toggle {
+  background: var(--text);
+  border-color: transparent;
+  color: var(--bg);
+}
+
+[data-theme='dark'] #theme-toggle:hover {
+  color: var(--bg);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
 .gh-btn {
   display: inline-flex;
   align-items: center;
@@ -1007,9 +1020,19 @@ button {
   align-items: start;
 }
 
+/* AI 专辑文章：三栏（专辑目录 | 正文 | 标题目录） */
+.article-layout.with-album {
+  grid-template-columns: 13.5rem minmax(0, 1fr) 14rem;
+  gap: 36px;
+}
+
 @media (max-width: 1299px) {
-  .article-layout { grid-template-columns: 1fr; }
+  .article-layout,
+  .article-layout.with-album,
+  .article-layout.toc-hidden,
+  .article-layout.with-album.toc-hidden { grid-template-columns: 1fr; }
   .toc-aside { display: none; }
+  .album-aside { display: none; }
 }
 
 .article-header {
@@ -1181,14 +1204,49 @@ button {
   scrollbar-width: thin;
 }
 
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
 .toc-title {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 10px;
 }
+
+.toc-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s, border-color 0.2s, transform 0.25s;
+}
+
+.toc-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+.toc-aside.collapsed .toc-title,
+.toc-aside.collapsed .toc-body { display: none; }
+
+.toc-aside.collapsed .toc-toggle { transform: rotate(180deg); }
+
+/* 折叠后目录栏从栅格中移除，正文变宽，只留一个展开按钮 */
+.article-layout.toc-hidden { grid-template-columns: minmax(0, 1fr) auto; }
+
+.article-layout.with-album.toc-hidden { grid-template-columns: 13.5rem minmax(0, 1fr) auto; }
+
+.toc-body { padding-right: 4px; }
 
 .toc-link {
   display: block;
@@ -1203,6 +1261,67 @@ button {
 .toc-link.lvl-3 { padding-left: 26px; }
 
 .toc-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+
+/* ---------- 专辑目录（AI 文章页左侧） ---------- */
+.album-aside {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+.album-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.album-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.album-label em {
+  margin-left: 4px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.album-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.album-item {
+  display: block;
+  padding: 6px 8px 6px 10px;
+  margin: 1px 0;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.album-item:hover { color: var(--accent); background: var(--bg-soft); }
+
+.album-item.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
 
 /* ---------- 归档 ---------- */
 .year-block {

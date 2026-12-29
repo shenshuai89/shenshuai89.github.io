@@ -1,0 +1,38 @@
+---
+import type { DirNode, PageMeta } from '../lib/tree';
+
+interface Props {
+  /** 文章所在的专辑（AI 目录下的专栏） */
+  album: DirNode;
+  /** 当前文章 permalink，用于高亮 */
+  current: string;
+}
+
+const { album, current } = Astro.props;
+
+/**
+ * 专辑内按文件名自然顺序排（00 开篇词 → 01 → …），
+ * 还原课程目录顺序；index.md 不进列表（专辑介绍在栏目页）。
+ */
+const entries: PageMeta[] = [...album.pages].sort((a, b) =>
+  a.relPath.localeCompare(b.relPath, 'zh', { numeric: true })
+);
+---
+
+<aside class="album-aside" aria-label={`${album.label} 目录`}>
+  <a class="album-head" href={`/${album.relPath}/`} title={`查看${album.label}全部内容`}>
+    <span class="album-label">目录<em>/ CONTENTS</em></span>
+    <span class="album-count">{entries.length}</span>
+  </a>
+  <nav class="album-list">
+    {entries.map((p) => (
+      <a
+        class:list={['album-item', { active: p.permalink === current }]}
+        href={p.permalink}
+        aria-current={p.permalink === current ? 'page' : undefined}
+      >
+        {p.title}
+      </a>
+    ))}
+  </nav>
+</aside>

@@ -103,6 +103,40 @@
     });
   }
 
+  // ---------- 标题目录折叠 ----------
+  const tocAside = document.querySelector<HTMLElement>('.toc-aside');
+  const tocToggle = document.getElementById('toc-toggle') as HTMLButtonElement | null;
+  if (tocAside && tocToggle) {
+    const layout = tocAside.closest('.article-layout');
+    const apply = (collapsed: boolean) => {
+      tocAside.classList.toggle('collapsed', collapsed);
+      layout?.classList.toggle('toc-hidden', collapsed);
+      tocToggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('toc-collapsed');
+    } catch {}
+    if (saved === '1') apply(true);
+    tocToggle.addEventListener('click', () => {
+      const collapsed = !tocAside.classList.contains('collapsed');
+      apply(collapsed);
+      try {
+        localStorage.setItem('toc-collapsed', collapsed ? '1' : '0');
+      } catch {}
+    });
+  }
+
+  // ---------- 专辑目录：当前项滚到可见范围（只滚侧栏，不动页面） ----------
+  const albumAside = document.querySelector<HTMLElement>('.album-aside');
+  const albumActive = albumAside?.querySelector<HTMLElement>('.album-item.active');
+  if (albumAside && albumActive) {
+    albumAside.scrollTop = Math.max(
+      0,
+      albumActive.offsetTop - albumAside.clientHeight / 2 + albumActive.clientHeight / 2
+    );
+  }
+
   // ---------- 首页：打字机角色 ----------
   const roleEl = document.getElementById('role');
   if (roleEl) {

@@ -56,7 +56,7 @@ const GITHUB_SVG =
 </header>
 
 <style>
-  /* 月亮/太阳随主题切换显示 */
+  /* 月亮/太阳随主题切换显示（:not 必须限定在 :root 上，否则任何非 dark 的祖先元素都会命中，太阳图标就永远不显示） */
   :global([data-theme='dark']) .icon-moon { display: none; }
-  :global(:not([data-theme='dark'])) .icon-sun { display: none; }
+  :global(:root:not([data-theme='dark'])) .icon-sun { display: none; }
 </style>
