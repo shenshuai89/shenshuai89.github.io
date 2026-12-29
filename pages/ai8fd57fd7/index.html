@@ -1,356 +1,411 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>3.3. 容器化与编排是生产部署的必备技能 | 北鸟南游的博客</title>
-    <meta name="generator" content="VuePress 1.9.5">
-    <link rel="icon" href="/assets/images/avatar.jpg">
-    <script>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3.3. 容器化与编排是生产部署的必备技能 · 北鸟南游的博客</title><meta name="description" content="前端开发工程师,web前端技术博客,专注web前端学习与总结。"><meta name="keywords" content="前端开发工程师,web前端技术博客,专注web前端学习与总结。"><meta name="author" content="北鸟南游"><link rel="icon" href="/assets/images/avatar.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="北鸟南游的博客"><meta property="og:title" content="3.3. 容器化与编排是生产部署的必备技能 · 北鸟南游的博客"><meta property="og:description" content="前端开发工程师,web前端技术博客,专注web前端学习与总结。"><!-- 主题初始化必须在渲染前执行，避免闪烁 --><script>
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem('theme');
+        } catch {}
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = 'dark';
+      })();
+    </script><!-- 百度统计 --><script>
       var _hmt = _hmt || [];
-      (function() {
-        var hm = document.createElement("script");
-        hm.src = "https://hm.baidu.com/hm.js?009ff1e3b6759ec88dff629149967382";
-        var s = document.getElementsByTagName("script")[0]; 
+      (function () {
+        var hm = document.createElement('script');
+        hm.src = 'https://hm.baidu.com/hm.js?${SITE.baiduTongjiId}';
+        var s = document.getElementsByTagName('script')[0];
         s.parentNode.insertBefore(hm, s);
       })();
-      </script>
-    <script async="true" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7102294115613821" crossorigin="anonymous"></script>
-    <meta name="description" content="前端开发工程师,web前端技术博客,专注web前端学习与总结。">
-    <meta name="keywords" content="前端开发工程师,web前端技术博客,专注web前端学习与总结。">
-    
-    <link rel="preload" href="/assets/css/0.styles.98fde5ff.css" as="style"><link rel="preload" href="/assets/js/app.560210fe.js" as="script"><link rel="preload" href="/assets/js/2.3e722366.js" as="script"><link rel="preload" href="/assets/js/435.0290b27d.js" as="script"><link rel="prefetch" href="/assets/js/10.8760249f.js"><link rel="prefetch" href="/assets/js/100.a9fca2e1.js"><link rel="prefetch" href="/assets/js/101.06fc3ec3.js"><link rel="prefetch" href="/assets/js/102.9b55f94e.js"><link rel="prefetch" href="/assets/js/103.75bb7874.js"><link rel="prefetch" href="/assets/js/104.e70e408c.js"><link rel="prefetch" href="/assets/js/105.12871b4f.js"><link rel="prefetch" href="/assets/js/106.f2cd96b7.js"><link rel="prefetch" href="/assets/js/107.d115ca6d.js"><link rel="prefetch" href="/assets/js/108.19a7dd94.js"><link rel="prefetch" href="/assets/js/109.39d37286.js"><link rel="prefetch" href="/assets/js/11.a0d8467b.js"><link rel="prefetch" href="/assets/js/110.3f5dafde.js"><link rel="prefetch" href="/assets/js/111.7e4b7959.js"><link rel="prefetch" href="/assets/js/112.0c8bc7ce.js"><link rel="prefetch" href="/assets/js/113.6a234f1b.js"><link rel="prefetch" href="/assets/js/114.d2554380.js"><link rel="prefetch" href="/assets/js/115.578276b4.js"><link rel="prefetch" href="/assets/js/116.0ddfd2d7.js"><link rel="prefetch" href="/assets/js/117.c6f5465b.js"><link rel="prefetch" href="/assets/js/118.02a19ca3.js"><link rel="prefetch" href="/assets/js/119.3d777269.js"><link rel="prefetch" href="/assets/js/12.3362189e.js"><link rel="prefetch" href="/assets/js/120.e5a06b14.js"><link rel="prefetch" href="/assets/js/121.d0783b52.js"><link rel="prefetch" href="/assets/js/122.381401c5.js"><link rel="prefetch" href="/assets/js/123.9f7d5c17.js"><link rel="prefetch" href="/assets/js/124.9a85b98c.js"><link rel="prefetch" href="/assets/js/125.c025aece.js"><link rel="prefetch" href="/assets/js/126.fdfd3f16.js"><link rel="prefetch" href="/assets/js/127.c218fbf4.js"><link rel="prefetch" href="/assets/js/128.abea8ad6.js"><link rel="prefetch" href="/assets/js/129.024c1f1e.js"><link rel="prefetch" href="/assets/js/13.870f638b.js"><link rel="prefetch" href="/assets/js/130.b1ee3973.js"><link rel="prefetch" href="/assets/js/131.7355d320.js"><link rel="prefetch" href="/assets/js/132.8eefcf69.js"><link rel="prefetch" href="/assets/js/133.46456b72.js"><link rel="prefetch" href="/assets/js/134.ecdfadce.js"><link rel="prefetch" href="/assets/js/135.e77c3999.js"><link rel="prefetch" href="/assets/js/136.6c5335e3.js"><link rel="prefetch" href="/assets/js/137.a299103a.js"><link rel="prefetch" href="/assets/js/138.74fc95c3.js"><link rel="prefetch" href="/assets/js/139.e88c2a83.js"><link rel="prefetch" href="/assets/js/14.a3e83d21.js"><link rel="prefetch" href="/assets/js/140.8771f880.js"><link rel="prefetch" href="/assets/js/141.75e077fd.js"><link rel="prefetch" href="/assets/js/142.e7574a77.js"><link rel="prefetch" href="/assets/js/143.1e97c927.js"><link rel="prefetch" href="/assets/js/144.d4291e0f.js"><link rel="prefetch" href="/assets/js/145.30b4c4ad.js"><link rel="prefetch" href="/assets/js/146.6edf6e8f.js"><link rel="prefetch" href="/assets/js/147.733b9531.js"><link rel="prefetch" href="/assets/js/148.4d42748e.js"><link rel="prefetch" href="/assets/js/149.e315ddbf.js"><link rel="prefetch" href="/assets/js/15.3b0e19fc.js"><link rel="prefetch" href="/assets/js/150.9f386c69.js"><link rel="prefetch" href="/assets/js/151.49833782.js"><link rel="prefetch" href="/assets/js/152.5edb035f.js"><link rel="prefetch" href="/assets/js/153.b3bfc943.js"><link rel="prefetch" href="/assets/js/154.5bc24aca.js"><link rel="prefetch" href="/assets/js/155.5188ad56.js"><link rel="prefetch" href="/assets/js/156.8cad1167.js"><link rel="prefetch" href="/assets/js/157.56fee2e9.js"><link rel="prefetch" href="/assets/js/158.5e6eae09.js"><link rel="prefetch" href="/assets/js/159.7a032f61.js"><link rel="prefetch" href="/assets/js/16.dd975757.js"><link rel="prefetch" href="/assets/js/160.6667a1b6.js"><link rel="prefetch" href="/assets/js/161.52db5350.js"><link rel="prefetch" href="/assets/js/162.ddc515a8.js"><link rel="prefetch" href="/assets/js/163.c9ff6cc4.js"><link rel="prefetch" href="/assets/js/164.3db94465.js"><link rel="prefetch" href="/assets/js/165.99f5951a.js"><link rel="prefetch" href="/assets/js/166.47cf6c3a.js"><link rel="prefetch" href="/assets/js/167.f1dc0a85.js"><link rel="prefetch" href="/assets/js/168.b258c86d.js"><link rel="prefetch" href="/assets/js/169.a4666a3f.js"><link rel="prefetch" href="/assets/js/17.c05084a1.js"><link rel="prefetch" href="/assets/js/170.09f1726c.js"><link rel="prefetch" href="/assets/js/171.5a914d71.js"><link rel="prefetch" href="/assets/js/172.b8a79b5e.js"><link rel="prefetch" href="/assets/js/173.a3335a28.js"><link rel="prefetch" href="/assets/js/174.b417f658.js"><link rel="prefetch" href="/assets/js/175.b7b6d8c9.js"><link rel="prefetch" href="/assets/js/176.f1a5bcfb.js"><link rel="prefetch" href="/assets/js/177.c69250b3.js"><link rel="prefetch" href="/assets/js/178.4a3f9d6f.js"><link rel="prefetch" href="/assets/js/179.be654bac.js"><link rel="prefetch" href="/assets/js/18.bbfca6e5.js"><link rel="prefetch" href="/assets/js/180.8765486a.js"><link rel="prefetch" href="/assets/js/181.6da4d5ef.js"><link rel="prefetch" href="/assets/js/182.7f8e9a80.js"><link rel="prefetch" href="/assets/js/183.849c3155.js"><link rel="prefetch" href="/assets/js/184.4cf36a4a.js"><link rel="prefetch" href="/assets/js/185.e9dcfe38.js"><link rel="prefetch" href="/assets/js/186.355da450.js"><link rel="prefetch" href="/assets/js/187.ebc94726.js"><link rel="prefetch" href="/assets/js/188.070ebd52.js"><link rel="prefetch" href="/assets/js/189.060cd01b.js"><link rel="prefetch" href="/assets/js/19.5293d268.js"><link rel="prefetch" href="/assets/js/190.0745bfb2.js"><link rel="prefetch" href="/assets/js/191.e231832d.js"><link rel="prefetch" href="/assets/js/192.d4c618b8.js"><link rel="prefetch" href="/assets/js/193.38dc4e2a.js"><link rel="prefetch" href="/assets/js/194.bbce8f73.js"><link rel="prefetch" href="/assets/js/195.d71cfbb4.js"><link rel="prefetch" href="/assets/js/196.e68d1353.js"><link rel="prefetch" href="/assets/js/197.ca15ce2f.js"><link rel="prefetch" href="/assets/js/198.42b13bde.js"><link rel="prefetch" href="/assets/js/199.56f5e3e4.js"><link rel="prefetch" href="/assets/js/20.da492e42.js"><link rel="prefetch" href="/assets/js/200.4f8375f6.js"><link rel="prefetch" href="/assets/js/201.c365de4f.js"><link rel="prefetch" href="/assets/js/202.aefcdc77.js"><link rel="prefetch" href="/assets/js/203.77402064.js"><link rel="prefetch" href="/assets/js/204.a2d84c5d.js"><link rel="prefetch" href="/assets/js/205.002f6f18.js"><link rel="prefetch" href="/assets/js/206.56685a78.js"><link rel="prefetch" href="/assets/js/207.2dcbdd0a.js"><link rel="prefetch" href="/assets/js/208.84a8a3b2.js"><link rel="prefetch" href="/assets/js/209.76648724.js"><link rel="prefetch" href="/assets/js/21.f55342e0.js"><link rel="prefetch" href="/assets/js/210.babdad24.js"><link rel="prefetch" href="/assets/js/211.bcf638cf.js"><link rel="prefetch" href="/assets/js/212.c06934ce.js"><link rel="prefetch" href="/assets/js/213.df384aaf.js"><link rel="prefetch" href="/assets/js/214.a28764a3.js"><link rel="prefetch" href="/assets/js/215.04eb1ede.js"><link rel="prefetch" href="/assets/js/216.acfe6d46.js"><link rel="prefetch" href="/assets/js/217.d3f71707.js"><link rel="prefetch" href="/assets/js/218.d07e8bec.js"><link rel="prefetch" href="/assets/js/219.af05679b.js"><link rel="prefetch" href="/assets/js/22.d4603b33.js"><link rel="prefetch" href="/assets/js/220.246737bf.js"><link rel="prefetch" href="/assets/js/221.6ad8d635.js"><link rel="prefetch" href="/assets/js/222.64e2f928.js"><link rel="prefetch" href="/assets/js/223.db8532cd.js"><link rel="prefetch" href="/assets/js/224.795fbc72.js"><link rel="prefetch" href="/assets/js/225.a57d73a7.js"><link rel="prefetch" href="/assets/js/226.8be05b74.js"><link rel="prefetch" href="/assets/js/227.22885bc7.js"><link rel="prefetch" href="/assets/js/228.bd7c8935.js"><link rel="prefetch" href="/assets/js/229.0c8c511b.js"><link rel="prefetch" href="/assets/js/23.0abec462.js"><link rel="prefetch" href="/assets/js/230.5525a9df.js"><link rel="prefetch" href="/assets/js/231.d0683280.js"><link rel="prefetch" href="/assets/js/232.d3779312.js"><link rel="prefetch" href="/assets/js/233.c3ddf426.js"><link rel="prefetch" href="/assets/js/234.ea84b704.js"><link rel="prefetch" href="/assets/js/235.59b1294b.js"><link rel="prefetch" href="/assets/js/236.d38bba56.js"><link rel="prefetch" href="/assets/js/237.c02bf995.js"><link rel="prefetch" href="/assets/js/238.263d2f99.js"><link rel="prefetch" href="/assets/js/239.dfefad65.js"><link rel="prefetch" href="/assets/js/24.39128cda.js"><link rel="prefetch" href="/assets/js/240.62fda013.js"><link rel="prefetch" href="/assets/js/241.d165ab8c.js"><link rel="prefetch" href="/assets/js/242.cb031c63.js"><link rel="prefetch" href="/assets/js/243.c8b77c32.js"><link rel="prefetch" href="/assets/js/244.1639b180.js"><link rel="prefetch" href="/assets/js/245.0fb776f2.js"><link rel="prefetch" href="/assets/js/246.8fa92ca9.js"><link rel="prefetch" href="/assets/js/247.f7151d0e.js"><link rel="prefetch" href="/assets/js/248.ffb2618e.js"><link rel="prefetch" href="/assets/js/249.67fce53d.js"><link rel="prefetch" href="/assets/js/25.96414aef.js"><link rel="prefetch" href="/assets/js/250.2e4e5c2b.js"><link rel="prefetch" href="/assets/js/251.2708872d.js"><link rel="prefetch" href="/assets/js/252.82fe83dd.js"><link rel="prefetch" href="/assets/js/253.4f2d825e.js"><link rel="prefetch" href="/assets/js/254.bd5cea90.js"><link rel="prefetch" href="/assets/js/255.d92d3ea9.js"><link rel="prefetch" href="/assets/js/256.535851f8.js"><link rel="prefetch" href="/assets/js/257.ff1579b5.js"><link rel="prefetch" href="/assets/js/258.fa0202f7.js"><link rel="prefetch" href="/assets/js/259.76512602.js"><link rel="prefetch" href="/assets/js/26.8cbf5019.js"><link rel="prefetch" href="/assets/js/260.4e293023.js"><link rel="prefetch" href="/assets/js/261.846ea682.js"><link rel="prefetch" href="/assets/js/262.303ad835.js"><link rel="prefetch" href="/assets/js/263.793689eb.js"><link rel="prefetch" href="/assets/js/264.08399c8c.js"><link rel="prefetch" href="/assets/js/265.2377b62c.js"><link rel="prefetch" href="/assets/js/266.a294ff56.js"><link rel="prefetch" href="/assets/js/267.6fdcb430.js"><link rel="prefetch" href="/assets/js/268.afe29b67.js"><link rel="prefetch" href="/assets/js/269.8bd8de85.js"><link rel="prefetch" href="/assets/js/27.998ecdfe.js"><link rel="prefetch" href="/assets/js/270.4e478458.js"><link rel="prefetch" href="/assets/js/271.7783e110.js"><link rel="prefetch" href="/assets/js/272.f25f09ed.js"><link rel="prefetch" href="/assets/js/273.f0513aa3.js"><link rel="prefetch" href="/assets/js/274.0ee246a7.js"><link rel="prefetch" href="/assets/js/275.d33ee4d2.js"><link rel="prefetch" href="/assets/js/276.8fb4ede3.js"><link rel="prefetch" href="/assets/js/277.4c263431.js"><link rel="prefetch" href="/assets/js/278.c8d0b1e0.js"><link rel="prefetch" href="/assets/js/279.5545fa7b.js"><link rel="prefetch" href="/assets/js/28.5d2d032c.js"><link rel="prefetch" href="/assets/js/280.50af128e.js"><link rel="prefetch" href="/assets/js/281.4bad4e38.js"><link rel="prefetch" href="/assets/js/282.50df6526.js"><link rel="prefetch" href="/assets/js/283.4120a514.js"><link rel="prefetch" href="/assets/js/284.b3268079.js"><link rel="prefetch" href="/assets/js/285.56e62408.js"><link rel="prefetch" href="/assets/js/286.9ebefcdb.js"><link rel="prefetch" href="/assets/js/287.6b2a84f2.js"><link rel="prefetch" href="/assets/js/288.6a687c74.js"><link rel="prefetch" href="/assets/js/289.8d1ef704.js"><link rel="prefetch" href="/assets/js/29.c6b0b35e.js"><link rel="prefetch" href="/assets/js/290.aad9a856.js"><link rel="prefetch" href="/assets/js/291.412ba633.js"><link rel="prefetch" href="/assets/js/292.a2cabf37.js"><link rel="prefetch" href="/assets/js/293.25089dc6.js"><link rel="prefetch" href="/assets/js/294.b3bd35db.js"><link rel="prefetch" href="/assets/js/295.94096d8b.js"><link rel="prefetch" href="/assets/js/296.f90546db.js"><link rel="prefetch" href="/assets/js/297.b58137db.js"><link rel="prefetch" href="/assets/js/298.fdc9f076.js"><link rel="prefetch" href="/assets/js/299.21d693fd.js"><link rel="prefetch" href="/assets/js/3.3465d724.js"><link rel="prefetch" href="/assets/js/30.566c9ec7.js"><link rel="prefetch" href="/assets/js/300.489a4e09.js"><link rel="prefetch" href="/assets/js/301.7ec86e97.js"><link rel="prefetch" href="/assets/js/302.56f6255a.js"><link rel="prefetch" href="/assets/js/303.e985a2db.js"><link rel="prefetch" href="/assets/js/304.0ec5f2bf.js"><link rel="prefetch" href="/assets/js/305.29e07b65.js"><link rel="prefetch" href="/assets/js/306.6e19fc7a.js"><link rel="prefetch" href="/assets/js/307.d1258334.js"><link rel="prefetch" href="/assets/js/308.e8b9a636.js"><link rel="prefetch" href="/assets/js/309.7beb4ba1.js"><link rel="prefetch" href="/assets/js/31.8c395db3.js"><link rel="prefetch" href="/assets/js/310.2d3f9c1c.js"><link rel="prefetch" href="/assets/js/311.96848af7.js"><link rel="prefetch" href="/assets/js/312.bf79b9cc.js"><link rel="prefetch" href="/assets/js/313.be45de2e.js"><link rel="prefetch" href="/assets/js/314.55d5ec24.js"><link rel="prefetch" href="/assets/js/315.a74125cb.js"><link rel="prefetch" href="/assets/js/316.953b65d8.js"><link rel="prefetch" href="/assets/js/317.9cef2930.js"><link rel="prefetch" href="/assets/js/318.b4bcbb87.js"><link rel="prefetch" href="/assets/js/319.c01cb8af.js"><link rel="prefetch" href="/assets/js/32.2c6f3d93.js"><link rel="prefetch" href="/assets/js/320.2aac8d67.js"><link rel="prefetch" href="/assets/js/321.e6bb462e.js"><link rel="prefetch" href="/assets/js/322.e14d32a0.js"><link rel="prefetch" href="/assets/js/323.27651da9.js"><link rel="prefetch" href="/assets/js/324.018d8008.js"><link rel="prefetch" href="/assets/js/325.0e6a1cc0.js"><link rel="prefetch" href="/assets/js/326.f478c1d9.js"><link rel="prefetch" href="/assets/js/327.28644712.js"><link rel="prefetch" href="/assets/js/328.32501606.js"><link rel="prefetch" href="/assets/js/329.62e1082a.js"><link rel="prefetch" href="/assets/js/33.76c5320e.js"><link rel="prefetch" href="/assets/js/330.8688a6bb.js"><link rel="prefetch" href="/assets/js/331.03a8cdfe.js"><link rel="prefetch" href="/assets/js/332.442869fe.js"><link rel="prefetch" href="/assets/js/333.9db9fab8.js"><link rel="prefetch" href="/assets/js/334.625b5cb9.js"><link rel="prefetch" href="/assets/js/335.8904ff65.js"><link rel="prefetch" href="/assets/js/336.6aae291c.js"><link rel="prefetch" href="/assets/js/337.ed3cd735.js"><link rel="prefetch" href="/assets/js/338.43ddf0b8.js"><link rel="prefetch" href="/assets/js/339.8689f7ad.js"><link rel="prefetch" href="/assets/js/34.206f0ea0.js"><link rel="prefetch" href="/assets/js/340.757c2402.js"><link rel="prefetch" href="/assets/js/341.4ed22524.js"><link rel="prefetch" href="/assets/js/342.3646ad0b.js"><link rel="prefetch" href="/assets/js/343.e925f82b.js"><link rel="prefetch" href="/assets/js/344.05734a37.js"><link rel="prefetch" href="/assets/js/345.ae4043db.js"><link rel="prefetch" href="/assets/js/346.7d92df90.js"><link rel="prefetch" href="/assets/js/347.d61e0ae2.js"><link rel="prefetch" href="/assets/js/348.f9107906.js"><link rel="prefetch" href="/assets/js/349.f28fcab7.js"><link rel="prefetch" href="/assets/js/35.39d8a66d.js"><link rel="prefetch" href="/assets/js/350.faaf1cc0.js"><link rel="prefetch" href="/assets/js/351.6ec2101b.js"><link rel="prefetch" href="/assets/js/352.a8ce053d.js"><link rel="prefetch" href="/assets/js/353.d4a35d58.js"><link rel="prefetch" href="/assets/js/354.5b5f3400.js"><link rel="prefetch" href="/assets/js/355.c07c1f0f.js"><link rel="prefetch" href="/assets/js/356.8ff4713d.js"><link rel="prefetch" href="/assets/js/357.3db153ca.js"><link rel="prefetch" href="/assets/js/358.ddafdbc9.js"><link rel="prefetch" href="/assets/js/359.98a55352.js"><link rel="prefetch" href="/assets/js/36.910cf8d4.js"><link rel="prefetch" href="/assets/js/360.d50c2bc9.js"><link rel="prefetch" href="/assets/js/361.98fb5544.js"><link rel="prefetch" href="/assets/js/362.d4fcb21c.js"><link rel="prefetch" href="/assets/js/363.e2c20d23.js"><link rel="prefetch" href="/assets/js/364.97b6fab8.js"><link rel="prefetch" href="/assets/js/365.3684372d.js"><link rel="prefetch" href="/assets/js/366.90d546b8.js"><link rel="prefetch" href="/assets/js/367.ab59b3b3.js"><link rel="prefetch" href="/assets/js/368.488040dc.js"><link rel="prefetch" href="/assets/js/369.b9f22c4f.js"><link rel="prefetch" href="/assets/js/37.d37d141e.js"><link rel="prefetch" href="/assets/js/370.a59d58c7.js"><link rel="prefetch" href="/assets/js/371.262e68bd.js"><link rel="prefetch" href="/assets/js/372.7dbc430b.js"><link rel="prefetch" href="/assets/js/373.0cb3d1b5.js"><link rel="prefetch" href="/assets/js/374.c7b7a35b.js"><link rel="prefetch" href="/assets/js/375.89fda425.js"><link rel="prefetch" href="/assets/js/376.3fefe41b.js"><link rel="prefetch" href="/assets/js/377.16499799.js"><link rel="prefetch" href="/assets/js/378.2c2f2f17.js"><link rel="prefetch" href="/assets/js/379.3a3aad0c.js"><link rel="prefetch" href="/assets/js/38.e1d5f5bc.js"><link rel="prefetch" href="/assets/js/380.db409e7d.js"><link rel="prefetch" href="/assets/js/381.74ea798e.js"><link rel="prefetch" href="/assets/js/382.abb2be14.js"><link rel="prefetch" href="/assets/js/383.d590dafa.js"><link rel="prefetch" href="/assets/js/384.03db1284.js"><link rel="prefetch" href="/assets/js/385.b68a5ca0.js"><link rel="prefetch" href="/assets/js/386.d555304b.js"><link rel="prefetch" href="/assets/js/387.7d0f6b11.js"><link rel="prefetch" href="/assets/js/388.07041fc4.js"><link rel="prefetch" href="/assets/js/389.5c56845b.js"><link rel="prefetch" href="/assets/js/39.60fb3455.js"><link rel="prefetch" href="/assets/js/390.f88d47fa.js"><link rel="prefetch" href="/assets/js/391.15c018c4.js"><link rel="prefetch" href="/assets/js/392.f24fafca.js"><link rel="prefetch" href="/assets/js/393.1d8bf75f.js"><link rel="prefetch" href="/assets/js/394.d93240db.js"><link rel="prefetch" href="/assets/js/395.953c823b.js"><link rel="prefetch" href="/assets/js/396.705cc2b3.js"><link rel="prefetch" href="/assets/js/397.d115da6b.js"><link rel="prefetch" href="/assets/js/398.4e709609.js"><link rel="prefetch" href="/assets/js/399.0a5380a1.js"><link rel="prefetch" href="/assets/js/4.54bf0abe.js"><link rel="prefetch" href="/assets/js/40.00b3bab6.js"><link rel="prefetch" href="/assets/js/400.873b6462.js"><link rel="prefetch" href="/assets/js/401.a24f535a.js"><link rel="prefetch" href="/assets/js/402.5e260c82.js"><link rel="prefetch" href="/assets/js/403.bc97a31d.js"><link rel="prefetch" href="/assets/js/404.5620674c.js"><link rel="prefetch" href="/assets/js/405.37663b99.js"><link rel="prefetch" href="/assets/js/406.b7dc9593.js"><link rel="prefetch" href="/assets/js/407.c0b92392.js"><link rel="prefetch" href="/assets/js/408.f4e1f5d3.js"><link rel="prefetch" href="/assets/js/409.e2844640.js"><link rel="prefetch" href="/assets/js/41.6e83b07d.js"><link rel="prefetch" href="/assets/js/410.e4e1a8d0.js"><link rel="prefetch" href="/assets/js/411.cc5f750e.js"><link rel="prefetch" href="/assets/js/412.6a6c3a97.js"><link rel="prefetch" href="/assets/js/413.4c904487.js"><link rel="prefetch" href="/assets/js/414.044c4fcd.js"><link rel="prefetch" href="/assets/js/415.866b6825.js"><link rel="prefetch" href="/assets/js/416.fa4446d3.js"><link rel="prefetch" href="/assets/js/417.8de9361e.js"><link rel="prefetch" href="/assets/js/418.1bc07c4f.js"><link rel="prefetch" href="/assets/js/419.9a14eedf.js"><link rel="prefetch" href="/assets/js/42.afc02e40.js"><link rel="prefetch" href="/assets/js/420.2e6b3dcf.js"><link rel="prefetch" href="/assets/js/421.fc94e850.js"><link rel="prefetch" href="/assets/js/422.221dfb43.js"><link rel="prefetch" href="/assets/js/423.52172440.js"><link rel="prefetch" href="/assets/js/424.a2809b64.js"><link rel="prefetch" href="/assets/js/425.5556b14c.js"><link rel="prefetch" href="/assets/js/426.85b7410c.js"><link rel="prefetch" href="/assets/js/427.274c03fd.js"><link rel="prefetch" href="/assets/js/428.8ef1efe9.js"><link rel="prefetch" href="/assets/js/429.097cf203.js"><link rel="prefetch" href="/assets/js/43.7023e1f9.js"><link rel="prefetch" href="/assets/js/430.65810b8f.js"><link rel="prefetch" href="/assets/js/431.13bb8526.js"><link rel="prefetch" href="/assets/js/432.fd310147.js"><link rel="prefetch" href="/assets/js/433.b0336944.js"><link rel="prefetch" href="/assets/js/434.feccdd94.js"><link rel="prefetch" href="/assets/js/436.93921434.js"><link rel="prefetch" href="/assets/js/437.5c20e288.js"><link rel="prefetch" href="/assets/js/438.1128523f.js"><link rel="prefetch" href="/assets/js/439.f67ed381.js"><link rel="prefetch" href="/assets/js/44.d6e01163.js"><link rel="prefetch" href="/assets/js/440.c2c50ba0.js"><link rel="prefetch" href="/assets/js/441.9bd9885f.js"><link rel="prefetch" href="/assets/js/442.a3c70736.js"><link rel="prefetch" href="/assets/js/443.a4fd0a3d.js"><link rel="prefetch" href="/assets/js/444.92f4633c.js"><link rel="prefetch" href="/assets/js/445.728006ed.js"><link rel="prefetch" href="/assets/js/446.19cb796e.js"><link rel="prefetch" href="/assets/js/447.277787d7.js"><link rel="prefetch" href="/assets/js/448.fe12b1dd.js"><link rel="prefetch" href="/assets/js/449.0ae654f3.js"><link rel="prefetch" href="/assets/js/45.4f592918.js"><link rel="prefetch" href="/assets/js/450.426ae160.js"><link rel="prefetch" href="/assets/js/451.8fc7b455.js"><link rel="prefetch" href="/assets/js/452.85dc8db3.js"><link rel="prefetch" href="/assets/js/453.268ad730.js"><link rel="prefetch" href="/assets/js/454.284490be.js"><link rel="prefetch" href="/assets/js/455.3aa6b95e.js"><link rel="prefetch" href="/assets/js/456.a94d9936.js"><link rel="prefetch" href="/assets/js/457.32555780.js"><link rel="prefetch" href="/assets/js/458.1120b2ff.js"><link rel="prefetch" href="/assets/js/459.77a30cdd.js"><link rel="prefetch" href="/assets/js/46.c1ebdae2.js"><link rel="prefetch" href="/assets/js/460.271948f4.js"><link rel="prefetch" href="/assets/js/461.65d2d3f9.js"><link rel="prefetch" href="/assets/js/462.e3861c88.js"><link rel="prefetch" href="/assets/js/463.89118cab.js"><link rel="prefetch" href="/assets/js/464.03a7d4a9.js"><link rel="prefetch" href="/assets/js/465.32551d47.js"><link rel="prefetch" href="/assets/js/466.4115668f.js"><link rel="prefetch" href="/assets/js/467.d0a31e67.js"><link rel="prefetch" href="/assets/js/468.a6b0895e.js"><link rel="prefetch" href="/assets/js/469.8185620b.js"><link rel="prefetch" href="/assets/js/47.73aa14c2.js"><link rel="prefetch" href="/assets/js/470.97efaec4.js"><link rel="prefetch" href="/assets/js/471.c95a92bb.js"><link rel="prefetch" href="/assets/js/472.fdd29d6d.js"><link rel="prefetch" href="/assets/js/473.6d361fd4.js"><link rel="prefetch" href="/assets/js/474.b83d22dc.js"><link rel="prefetch" href="/assets/js/475.2ecddb37.js"><link rel="prefetch" href="/assets/js/476.094f4575.js"><link rel="prefetch" href="/assets/js/477.4b25de63.js"><link rel="prefetch" href="/assets/js/478.b111c67e.js"><link rel="prefetch" href="/assets/js/479.f900e2d6.js"><link rel="prefetch" href="/assets/js/48.d5073444.js"><link rel="prefetch" href="/assets/js/480.604542fa.js"><link rel="prefetch" href="/assets/js/481.65d77cd6.js"><link rel="prefetch" href="/assets/js/482.9ae4153b.js"><link rel="prefetch" href="/assets/js/483.d3cc8372.js"><link rel="prefetch" href="/assets/js/484.25045b83.js"><link rel="prefetch" href="/assets/js/485.4184df4c.js"><link rel="prefetch" href="/assets/js/486.25c2a17b.js"><link rel="prefetch" href="/assets/js/487.26d160fb.js"><link rel="prefetch" href="/assets/js/488.4a30d853.js"><link rel="prefetch" href="/assets/js/489.81bd7aa1.js"><link rel="prefetch" href="/assets/js/49.ddc4adf5.js"><link rel="prefetch" href="/assets/js/490.68ab45ac.js"><link rel="prefetch" href="/assets/js/491.495bfe96.js"><link rel="prefetch" href="/assets/js/492.c1abea69.js"><link rel="prefetch" href="/assets/js/493.5cbab8c3.js"><link rel="prefetch" href="/assets/js/494.c55d9737.js"><link rel="prefetch" href="/assets/js/495.53ba86c3.js"><link rel="prefetch" href="/assets/js/496.39dece6c.js"><link rel="prefetch" href="/assets/js/497.e6dcc115.js"><link rel="prefetch" href="/assets/js/498.5061ae7f.js"><link rel="prefetch" href="/assets/js/499.cb0a306d.js"><link rel="prefetch" href="/assets/js/5.85c7d588.js"><link rel="prefetch" href="/assets/js/50.608cc35f.js"><link rel="prefetch" href="/assets/js/500.6e32d6c1.js"><link rel="prefetch" href="/assets/js/501.e9b26421.js"><link rel="prefetch" href="/assets/js/502.0943c97b.js"><link rel="prefetch" href="/assets/js/503.bbf34493.js"><link rel="prefetch" href="/assets/js/504.2c1d564e.js"><link rel="prefetch" href="/assets/js/505.e4c2feff.js"><link rel="prefetch" href="/assets/js/506.70039da2.js"><link rel="prefetch" href="/assets/js/507.f38e7950.js"><link rel="prefetch" href="/assets/js/508.b9d1f2d4.js"><link rel="prefetch" href="/assets/js/509.efa392f4.js"><link rel="prefetch" href="/assets/js/51.99d75caf.js"><link rel="prefetch" href="/assets/js/510.8bf18da6.js"><link rel="prefetch" href="/assets/js/511.9c790829.js"><link rel="prefetch" href="/assets/js/512.90226357.js"><link rel="prefetch" href="/assets/js/513.9f930f70.js"><link rel="prefetch" href="/assets/js/514.a3f548f6.js"><link rel="prefetch" href="/assets/js/515.649e3872.js"><link rel="prefetch" href="/assets/js/516.38895f73.js"><link rel="prefetch" href="/assets/js/517.1f1d1534.js"><link rel="prefetch" href="/assets/js/518.e4e9c076.js"><link rel="prefetch" href="/assets/js/519.ef0de44b.js"><link rel="prefetch" href="/assets/js/52.4d5f82f5.js"><link rel="prefetch" href="/assets/js/520.ae7804df.js"><link rel="prefetch" href="/assets/js/521.396e6f96.js"><link rel="prefetch" href="/assets/js/522.6f6c2893.js"><link rel="prefetch" href="/assets/js/523.54805daa.js"><link rel="prefetch" href="/assets/js/524.13759260.js"><link rel="prefetch" href="/assets/js/525.638401f6.js"><link rel="prefetch" href="/assets/js/526.8f394562.js"><link rel="prefetch" href="/assets/js/527.bad3d287.js"><link rel="prefetch" href="/assets/js/528.78830f34.js"><link rel="prefetch" href="/assets/js/529.9e1a7a7b.js"><link rel="prefetch" href="/assets/js/53.95c53236.js"><link rel="prefetch" href="/assets/js/530.ac004b89.js"><link rel="prefetch" href="/assets/js/531.9328dcfe.js"><link rel="prefetch" href="/assets/js/532.24a0383a.js"><link rel="prefetch" href="/assets/js/533.4361fab5.js"><link rel="prefetch" href="/assets/js/534.f33de4ab.js"><link rel="prefetch" href="/assets/js/535.493a7544.js"><link rel="prefetch" href="/assets/js/536.937a8363.js"><link rel="prefetch" href="/assets/js/537.8cde6d43.js"><link rel="prefetch" href="/assets/js/538.07089b29.js"><link rel="prefetch" href="/assets/js/539.6c58872c.js"><link rel="prefetch" href="/assets/js/54.70968aeb.js"><link rel="prefetch" href="/assets/js/540.a31b6a97.js"><link rel="prefetch" href="/assets/js/541.c5f89bf7.js"><link rel="prefetch" href="/assets/js/542.5df24e1e.js"><link rel="prefetch" href="/assets/js/543.132b9d6d.js"><link rel="prefetch" href="/assets/js/544.04b699b1.js"><link rel="prefetch" href="/assets/js/545.1347f20d.js"><link rel="prefetch" href="/assets/js/546.c25d542d.js"><link rel="prefetch" href="/assets/js/547.d46838e3.js"><link rel="prefetch" href="/assets/js/548.5dfe0fa6.js"><link rel="prefetch" href="/assets/js/549.0fcbce9c.js"><link rel="prefetch" href="/assets/js/55.49a083d5.js"><link rel="prefetch" href="/assets/js/550.922e9b95.js"><link rel="prefetch" href="/assets/js/551.c937f805.js"><link rel="prefetch" href="/assets/js/552.639955dd.js"><link rel="prefetch" href="/assets/js/553.f978210d.js"><link rel="prefetch" href="/assets/js/554.9700a86c.js"><link rel="prefetch" href="/assets/js/555.efda9410.js"><link rel="prefetch" href="/assets/js/556.b0234290.js"><link rel="prefetch" href="/assets/js/557.7aa245b4.js"><link rel="prefetch" href="/assets/js/558.9094fa44.js"><link rel="prefetch" href="/assets/js/559.2c1e2ceb.js"><link rel="prefetch" href="/assets/js/56.90be5fed.js"><link rel="prefetch" href="/assets/js/560.fb26d37d.js"><link rel="prefetch" href="/assets/js/561.f6478403.js"><link rel="prefetch" href="/assets/js/562.160ceb4c.js"><link rel="prefetch" href="/assets/js/563.ee5ec7ea.js"><link rel="prefetch" href="/assets/js/564.e94ba422.js"><link rel="prefetch" href="/assets/js/565.3cd9c045.js"><link rel="prefetch" href="/assets/js/566.08fa3d05.js"><link rel="prefetch" href="/assets/js/567.93eda4da.js"><link rel="prefetch" href="/assets/js/568.ff9d58bf.js"><link rel="prefetch" href="/assets/js/569.5fe777ed.js"><link rel="prefetch" href="/assets/js/57.6ff15cfc.js"><link rel="prefetch" href="/assets/js/570.2906b5c6.js"><link rel="prefetch" href="/assets/js/571.fb8faf94.js"><link rel="prefetch" href="/assets/js/572.da8ed527.js"><link rel="prefetch" href="/assets/js/573.17cdce50.js"><link rel="prefetch" href="/assets/js/574.ac7f1826.js"><link rel="prefetch" href="/assets/js/575.9cc832f9.js"><link rel="prefetch" href="/assets/js/576.485b3bae.js"><link rel="prefetch" href="/assets/js/577.3b92f917.js"><link rel="prefetch" href="/assets/js/578.78358a44.js"><link rel="prefetch" href="/assets/js/579.736c704e.js"><link rel="prefetch" href="/assets/js/58.ba6f64ea.js"><link rel="prefetch" href="/assets/js/580.622a48ba.js"><link rel="prefetch" href="/assets/js/581.b6f61358.js"><link rel="prefetch" href="/assets/js/582.eaf730ec.js"><link rel="prefetch" href="/assets/js/583.c9d7393b.js"><link rel="prefetch" href="/assets/js/584.a544522f.js"><link rel="prefetch" href="/assets/js/585.0faa0647.js"><link rel="prefetch" href="/assets/js/586.9dbcf117.js"><link rel="prefetch" href="/assets/js/587.14ddd6dc.js"><link rel="prefetch" href="/assets/js/588.98f46c45.js"><link rel="prefetch" href="/assets/js/589.d150aa33.js"><link rel="prefetch" href="/assets/js/59.8d5ecd96.js"><link rel="prefetch" href="/assets/js/590.981b0895.js"><link rel="prefetch" href="/assets/js/591.a8eb9b9c.js"><link rel="prefetch" href="/assets/js/592.0505798f.js"><link rel="prefetch" href="/assets/js/593.bb241913.js"><link rel="prefetch" href="/assets/js/594.268985ec.js"><link rel="prefetch" href="/assets/js/595.22d66733.js"><link rel="prefetch" href="/assets/js/596.fdbcf429.js"><link rel="prefetch" href="/assets/js/597.223d8cc0.js"><link rel="prefetch" href="/assets/js/598.9e6a37fa.js"><link rel="prefetch" href="/assets/js/599.1d1e956e.js"><link rel="prefetch" href="/assets/js/6.1d48cbc9.js"><link rel="prefetch" href="/assets/js/60.97c230fa.js"><link rel="prefetch" href="/assets/js/600.d47ee7e3.js"><link rel="prefetch" href="/assets/js/601.4225c7a9.js"><link rel="prefetch" href="/assets/js/602.12b40428.js"><link rel="prefetch" href="/assets/js/603.3e1030ab.js"><link rel="prefetch" href="/assets/js/604.8fa8d207.js"><link rel="prefetch" href="/assets/js/605.c7a32415.js"><link rel="prefetch" href="/assets/js/606.0c70b67d.js"><link rel="prefetch" href="/assets/js/607.26e76ac3.js"><link rel="prefetch" href="/assets/js/608.71c8052a.js"><link rel="prefetch" href="/assets/js/609.a0160b48.js"><link rel="prefetch" href="/assets/js/61.dee8aff0.js"><link rel="prefetch" href="/assets/js/610.e90d5a88.js"><link rel="prefetch" href="/assets/js/611.bd501a16.js"><link rel="prefetch" href="/assets/js/612.f62c8284.js"><link rel="prefetch" href="/assets/js/613.fba52e36.js"><link rel="prefetch" href="/assets/js/614.3ac9d274.js"><link rel="prefetch" href="/assets/js/615.95c3dd85.js"><link rel="prefetch" href="/assets/js/616.4ab071d6.js"><link rel="prefetch" href="/assets/js/617.60c65361.js"><link rel="prefetch" href="/assets/js/618.e26d56e8.js"><link rel="prefetch" href="/assets/js/619.bc5b7241.js"><link rel="prefetch" href="/assets/js/62.86bb2a64.js"><link rel="prefetch" href="/assets/js/620.2391afd8.js"><link rel="prefetch" href="/assets/js/621.0dea676f.js"><link rel="prefetch" href="/assets/js/622.77db821a.js"><link rel="prefetch" href="/assets/js/623.34918a3b.js"><link rel="prefetch" href="/assets/js/624.7ae9ff8a.js"><link rel="prefetch" href="/assets/js/625.84afddb2.js"><link rel="prefetch" href="/assets/js/626.69a2314c.js"><link rel="prefetch" href="/assets/js/627.512f02f0.js"><link rel="prefetch" href="/assets/js/628.64cb391f.js"><link rel="prefetch" href="/assets/js/629.c5dcb64f.js"><link rel="prefetch" href="/assets/js/63.59083e56.js"><link rel="prefetch" href="/assets/js/630.c690b560.js"><link rel="prefetch" href="/assets/js/631.8c926b2d.js"><link rel="prefetch" href="/assets/js/632.afdb7e2e.js"><link rel="prefetch" href="/assets/js/633.4684686c.js"><link rel="prefetch" href="/assets/js/634.83674038.js"><link rel="prefetch" href="/assets/js/635.da907260.js"><link rel="prefetch" href="/assets/js/636.74cf9ccb.js"><link rel="prefetch" href="/assets/js/637.b667b95a.js"><link rel="prefetch" href="/assets/js/638.609907eb.js"><link rel="prefetch" href="/assets/js/639.c12c07a7.js"><link rel="prefetch" href="/assets/js/64.2678d031.js"><link rel="prefetch" href="/assets/js/640.0ead2aa7.js"><link rel="prefetch" href="/assets/js/641.f268d0bc.js"><link rel="prefetch" href="/assets/js/642.931c6d66.js"><link rel="prefetch" href="/assets/js/643.de64e22d.js"><link rel="prefetch" href="/assets/js/644.83118dfc.js"><link rel="prefetch" href="/assets/js/645.46c07785.js"><link rel="prefetch" href="/assets/js/646.b70ae0e2.js"><link rel="prefetch" href="/assets/js/647.d31d3623.js"><link rel="prefetch" href="/assets/js/648.3b9ca2aa.js"><link rel="prefetch" href="/assets/js/649.c497eca2.js"><link rel="prefetch" href="/assets/js/65.194ee693.js"><link rel="prefetch" href="/assets/js/650.215b71cf.js"><link rel="prefetch" href="/assets/js/651.558756aa.js"><link rel="prefetch" href="/assets/js/652.b9118ce6.js"><link rel="prefetch" href="/assets/js/653.9f0dbf9c.js"><link rel="prefetch" href="/assets/js/654.692b5987.js"><link rel="prefetch" href="/assets/js/655.df22bacf.js"><link rel="prefetch" href="/assets/js/656.7f78baa9.js"><link rel="prefetch" href="/assets/js/657.31dda713.js"><link rel="prefetch" href="/assets/js/658.31c3969e.js"><link rel="prefetch" href="/assets/js/659.4c5d8277.js"><link rel="prefetch" href="/assets/js/66.742c8a89.js"><link rel="prefetch" href="/assets/js/660.93eaf6f6.js"><link rel="prefetch" href="/assets/js/661.0b14e1b1.js"><link rel="prefetch" href="/assets/js/662.a84ab37a.js"><link rel="prefetch" href="/assets/js/663.cf23a7b7.js"><link rel="prefetch" href="/assets/js/664.cfa4e820.js"><link rel="prefetch" href="/assets/js/665.96ea57db.js"><link rel="prefetch" href="/assets/js/666.4b2d5bf2.js"><link rel="prefetch" href="/assets/js/667.71a1fa4d.js"><link rel="prefetch" href="/assets/js/668.d6114f7a.js"><link rel="prefetch" href="/assets/js/669.28c65d2c.js"><link rel="prefetch" href="/assets/js/67.6e8b1c6f.js"><link rel="prefetch" href="/assets/js/670.7e93ac54.js"><link rel="prefetch" href="/assets/js/671.6df105ab.js"><link rel="prefetch" href="/assets/js/672.1272e8fd.js"><link rel="prefetch" href="/assets/js/673.42cc53f3.js"><link rel="prefetch" href="/assets/js/674.04158a58.js"><link rel="prefetch" href="/assets/js/675.94dad205.js"><link rel="prefetch" href="/assets/js/676.7c467a08.js"><link rel="prefetch" href="/assets/js/677.e15e0f28.js"><link rel="prefetch" href="/assets/js/678.ebcfc55a.js"><link rel="prefetch" href="/assets/js/679.6c79bda7.js"><link rel="prefetch" href="/assets/js/68.cb018bdc.js"><link rel="prefetch" href="/assets/js/680.16b5bcff.js"><link rel="prefetch" href="/assets/js/681.16312ce4.js"><link rel="prefetch" href="/assets/js/682.5a2b1bc6.js"><link rel="prefetch" href="/assets/js/683.a51a586b.js"><link rel="prefetch" href="/assets/js/684.7c195077.js"><link rel="prefetch" href="/assets/js/685.8b8a991d.js"><link rel="prefetch" href="/assets/js/686.8bc26692.js"><link rel="prefetch" href="/assets/js/687.335d96cb.js"><link rel="prefetch" href="/assets/js/688.f9f717f9.js"><link rel="prefetch" href="/assets/js/689.1ecb7763.js"><link rel="prefetch" href="/assets/js/69.675676b9.js"><link rel="prefetch" href="/assets/js/690.d5313165.js"><link rel="prefetch" href="/assets/js/691.d0c8f268.js"><link rel="prefetch" href="/assets/js/692.dc6aa3bf.js"><link rel="prefetch" href="/assets/js/693.47c6a815.js"><link rel="prefetch" href="/assets/js/694.e472b84b.js"><link rel="prefetch" href="/assets/js/695.01c2d5f4.js"><link rel="prefetch" href="/assets/js/696.8a86a711.js"><link rel="prefetch" href="/assets/js/697.14be265e.js"><link rel="prefetch" href="/assets/js/698.55844a4e.js"><link rel="prefetch" href="/assets/js/699.eab2c1f8.js"><link rel="prefetch" href="/assets/js/7.1ab23e3e.js"><link rel="prefetch" href="/assets/js/70.e63d5528.js"><link rel="prefetch" href="/assets/js/700.d8cf0b2c.js"><link rel="prefetch" href="/assets/js/701.ec69366d.js"><link rel="prefetch" href="/assets/js/702.6cfc1203.js"><link rel="prefetch" href="/assets/js/703.3454a3c9.js"><link rel="prefetch" href="/assets/js/704.4796f367.js"><link rel="prefetch" href="/assets/js/705.7323e21c.js"><link rel="prefetch" href="/assets/js/706.0d1a725c.js"><link rel="prefetch" href="/assets/js/707.8d287a58.js"><link rel="prefetch" href="/assets/js/708.9f2c9fc9.js"><link rel="prefetch" href="/assets/js/709.18811da8.js"><link rel="prefetch" href="/assets/js/71.b79fbf49.js"><link rel="prefetch" href="/assets/js/710.fcfa9587.js"><link rel="prefetch" href="/assets/js/711.01ebb58c.js"><link rel="prefetch" href="/assets/js/712.bd809ec0.js"><link rel="prefetch" href="/assets/js/713.0ba98e00.js"><link rel="prefetch" href="/assets/js/714.6027cc2d.js"><link rel="prefetch" href="/assets/js/715.e9a4e737.js"><link rel="prefetch" href="/assets/js/716.1c6d1cdb.js"><link rel="prefetch" href="/assets/js/717.081f646e.js"><link rel="prefetch" href="/assets/js/718.1facead3.js"><link rel="prefetch" href="/assets/js/719.79de1eb3.js"><link rel="prefetch" href="/assets/js/72.7f3af5b8.js"><link rel="prefetch" href="/assets/js/720.57a3239c.js"><link rel="prefetch" href="/assets/js/721.d38f7c60.js"><link rel="prefetch" href="/assets/js/722.6ebfc474.js"><link rel="prefetch" href="/assets/js/723.e44970c8.js"><link rel="prefetch" href="/assets/js/724.40aee164.js"><link rel="prefetch" href="/assets/js/725.a9c3c32b.js"><link rel="prefetch" href="/assets/js/726.b7b2423c.js"><link rel="prefetch" href="/assets/js/727.1f4260f9.js"><link rel="prefetch" href="/assets/js/728.03acd378.js"><link rel="prefetch" href="/assets/js/729.efe6c687.js"><link rel="prefetch" href="/assets/js/73.e02f9798.js"><link rel="prefetch" href="/assets/js/730.0343a134.js"><link rel="prefetch" href="/assets/js/731.e2cb36e8.js"><link rel="prefetch" href="/assets/js/732.afcee859.js"><link rel="prefetch" href="/assets/js/733.5b484334.js"><link rel="prefetch" href="/assets/js/734.c7e6f6db.js"><link rel="prefetch" href="/assets/js/735.1cc665fd.js"><link rel="prefetch" href="/assets/js/736.a6bb912a.js"><link rel="prefetch" href="/assets/js/737.186ef526.js"><link rel="prefetch" href="/assets/js/738.8b2508ca.js"><link rel="prefetch" href="/assets/js/739.62ba879e.js"><link rel="prefetch" href="/assets/js/74.ef4bff39.js"><link rel="prefetch" href="/assets/js/740.381d7506.js"><link rel="prefetch" href="/assets/js/741.436ea9d7.js"><link rel="prefetch" href="/assets/js/742.25ed471b.js"><link rel="prefetch" href="/assets/js/743.9bc06e6f.js"><link rel="prefetch" href="/assets/js/744.535cf8cd.js"><link rel="prefetch" href="/assets/js/745.36600be6.js"><link rel="prefetch" href="/assets/js/746.c630a082.js"><link rel="prefetch" href="/assets/js/747.8c64bf8c.js"><link rel="prefetch" href="/assets/js/748.ffc25c68.js"><link rel="prefetch" href="/assets/js/749.bf944ff0.js"><link rel="prefetch" href="/assets/js/75.ea44d97c.js"><link rel="prefetch" href="/assets/js/750.46e90cc7.js"><link rel="prefetch" href="/assets/js/751.d8cf5fda.js"><link rel="prefetch" href="/assets/js/752.a503d08b.js"><link rel="prefetch" href="/assets/js/753.939d498c.js"><link rel="prefetch" href="/assets/js/754.cdb6c339.js"><link rel="prefetch" href="/assets/js/755.0ba76484.js"><link rel="prefetch" href="/assets/js/756.ddedad56.js"><link rel="prefetch" href="/assets/js/757.ba603114.js"><link rel="prefetch" href="/assets/js/758.eaa1d7b2.js"><link rel="prefetch" href="/assets/js/759.a776fc19.js"><link rel="prefetch" href="/assets/js/76.011ad4ae.js"><link rel="prefetch" href="/assets/js/760.bc25e11e.js"><link rel="prefetch" href="/assets/js/761.eb0c44f9.js"><link rel="prefetch" href="/assets/js/762.6227d91f.js"><link rel="prefetch" href="/assets/js/763.89938f64.js"><link rel="prefetch" href="/assets/js/764.3df5581d.js"><link rel="prefetch" href="/assets/js/765.aed69207.js"><link rel="prefetch" href="/assets/js/766.dd98c77c.js"><link rel="prefetch" href="/assets/js/767.88554830.js"><link rel="prefetch" href="/assets/js/768.78824915.js"><link rel="prefetch" href="/assets/js/769.c640a16e.js"><link rel="prefetch" href="/assets/js/77.68216331.js"><link rel="prefetch" href="/assets/js/770.c4ab17d3.js"><link rel="prefetch" href="/assets/js/771.29da276e.js"><link rel="prefetch" href="/assets/js/772.4ef0ecc9.js"><link rel="prefetch" href="/assets/js/773.35efc475.js"><link rel="prefetch" href="/assets/js/774.0ef3957a.js"><link rel="prefetch" href="/assets/js/775.c4459032.js"><link rel="prefetch" href="/assets/js/776.bb3e1045.js"><link rel="prefetch" href="/assets/js/777.390cbfdc.js"><link rel="prefetch" href="/assets/js/778.ff35af7a.js"><link rel="prefetch" href="/assets/js/779.3e8c3d08.js"><link rel="prefetch" href="/assets/js/78.6f9b1890.js"><link rel="prefetch" href="/assets/js/780.1f6fede5.js"><link rel="prefetch" href="/assets/js/781.2ead1a87.js"><link rel="prefetch" href="/assets/js/782.3f69ec88.js"><link rel="prefetch" href="/assets/js/783.f539a076.js"><link rel="prefetch" href="/assets/js/784.7c4b0e54.js"><link rel="prefetch" href="/assets/js/785.452169a0.js"><link rel="prefetch" href="/assets/js/786.692d19fb.js"><link rel="prefetch" href="/assets/js/787.b08cb933.js"><link rel="prefetch" href="/assets/js/788.4e26377b.js"><link rel="prefetch" href="/assets/js/789.cc5bbb47.js"><link rel="prefetch" href="/assets/js/79.e565b002.js"><link rel="prefetch" href="/assets/js/790.a36c151c.js"><link rel="prefetch" href="/assets/js/791.d5382b93.js"><link rel="prefetch" href="/assets/js/792.58d0d916.js"><link rel="prefetch" href="/assets/js/793.a5022f7a.js"><link rel="prefetch" href="/assets/js/794.c2f4aa0b.js"><link rel="prefetch" href="/assets/js/795.ba6e1593.js"><link rel="prefetch" href="/assets/js/796.3028ed50.js"><link rel="prefetch" href="/assets/js/797.9e613eec.js"><link rel="prefetch" href="/assets/js/798.263e57b1.js"><link rel="prefetch" href="/assets/js/799.5589ae56.js"><link rel="prefetch" href="/assets/js/8.6f983493.js"><link rel="prefetch" href="/assets/js/80.83addc0e.js"><link rel="prefetch" href="/assets/js/800.49dd53d1.js"><link rel="prefetch" href="/assets/js/801.408bc8de.js"><link rel="prefetch" href="/assets/js/802.15260f71.js"><link rel="prefetch" href="/assets/js/803.c197ca31.js"><link rel="prefetch" href="/assets/js/804.05dbca5b.js"><link rel="prefetch" href="/assets/js/805.720699d4.js"><link rel="prefetch" href="/assets/js/806.4387debb.js"><link rel="prefetch" href="/assets/js/807.4d72ea81.js"><link rel="prefetch" href="/assets/js/808.02d873a8.js"><link rel="prefetch" href="/assets/js/809.f4401ca9.js"><link rel="prefetch" href="/assets/js/81.5a9ece9f.js"><link rel="prefetch" href="/assets/js/810.aa617270.js"><link rel="prefetch" href="/assets/js/811.21c2e124.js"><link rel="prefetch" href="/assets/js/812.65354ca8.js"><link rel="prefetch" href="/assets/js/813.968e3ca0.js"><link rel="prefetch" href="/assets/js/814.06581168.js"><link rel="prefetch" href="/assets/js/815.089d8d10.js"><link rel="prefetch" href="/assets/js/816.832645cc.js"><link rel="prefetch" href="/assets/js/817.e2c9cb0e.js"><link rel="prefetch" href="/assets/js/818.9b7912a0.js"><link rel="prefetch" href="/assets/js/819.ac066f2f.js"><link rel="prefetch" href="/assets/js/82.6addea48.js"><link rel="prefetch" href="/assets/js/820.b798f0f8.js"><link rel="prefetch" href="/assets/js/821.f71a4b1a.js"><link rel="prefetch" href="/assets/js/822.fc834358.js"><link rel="prefetch" href="/assets/js/823.3b85a7e9.js"><link rel="prefetch" href="/assets/js/824.ec1b033c.js"><link rel="prefetch" href="/assets/js/825.d686ec0c.js"><link rel="prefetch" href="/assets/js/826.39f83124.js"><link rel="prefetch" href="/assets/js/827.c9d76869.js"><link rel="prefetch" href="/assets/js/828.42b60c84.js"><link rel="prefetch" href="/assets/js/829.895fceac.js"><link rel="prefetch" href="/assets/js/83.18ed9897.js"><link rel="prefetch" href="/assets/js/830.49908631.js"><link rel="prefetch" href="/assets/js/831.d1303fba.js"><link rel="prefetch" href="/assets/js/832.70c6d260.js"><link rel="prefetch" href="/assets/js/833.3af1c77d.js"><link rel="prefetch" href="/assets/js/834.5d628d05.js"><link rel="prefetch" href="/assets/js/835.0d38a6e6.js"><link rel="prefetch" href="/assets/js/836.2c3fd46d.js"><link rel="prefetch" href="/assets/js/837.89a047e0.js"><link rel="prefetch" href="/assets/js/838.436656b7.js"><link rel="prefetch" href="/assets/js/839.a8e75505.js"><link rel="prefetch" href="/assets/js/84.e72a2b87.js"><link rel="prefetch" href="/assets/js/840.bb8b3c97.js"><link rel="prefetch" href="/assets/js/841.53689d32.js"><link rel="prefetch" href="/assets/js/842.aaf9c78d.js"><link rel="prefetch" href="/assets/js/843.d792970d.js"><link rel="prefetch" href="/assets/js/844.ab077592.js"><link rel="prefetch" href="/assets/js/845.82b4da6d.js"><link rel="prefetch" href="/assets/js/846.4273c157.js"><link rel="prefetch" href="/assets/js/847.02688ae7.js"><link rel="prefetch" href="/assets/js/848.4384b8a7.js"><link rel="prefetch" href="/assets/js/849.aa366734.js"><link rel="prefetch" href="/assets/js/85.126fe254.js"><link rel="prefetch" href="/assets/js/850.18f00059.js"><link rel="prefetch" href="/assets/js/851.96dcece7.js"><link rel="prefetch" href="/assets/js/852.522bcf13.js"><link rel="prefetch" href="/assets/js/853.5c32de34.js"><link rel="prefetch" href="/assets/js/854.78ccace5.js"><link rel="prefetch" href="/assets/js/855.0c687dc6.js"><link rel="prefetch" href="/assets/js/856.e200db12.js"><link rel="prefetch" href="/assets/js/857.dd5a1529.js"><link rel="prefetch" href="/assets/js/858.004ecda3.js"><link rel="prefetch" href="/assets/js/859.c41ae8ff.js"><link rel="prefetch" href="/assets/js/86.46c00324.js"><link rel="prefetch" href="/assets/js/860.e117e476.js"><link rel="prefetch" href="/assets/js/861.ba2f7ef5.js"><link rel="prefetch" href="/assets/js/862.34a498c5.js"><link rel="prefetch" href="/assets/js/863.d176da53.js"><link rel="prefetch" href="/assets/js/864.d7bd3cbd.js"><link rel="prefetch" href="/assets/js/865.b30090ab.js"><link rel="prefetch" href="/assets/js/866.d9c89f2d.js"><link rel="prefetch" href="/assets/js/867.0c21a8e5.js"><link rel="prefetch" href="/assets/js/868.f8f4f022.js"><link rel="prefetch" href="/assets/js/869.909ace4c.js"><link rel="prefetch" href="/assets/js/87.7447d325.js"><link rel="prefetch" href="/assets/js/870.0e1f1199.js"><link rel="prefetch" href="/assets/js/871.e9a73075.js"><link rel="prefetch" href="/assets/js/872.1cdf222d.js"><link rel="prefetch" href="/assets/js/873.14b312a8.js"><link rel="prefetch" href="/assets/js/874.0fe734e6.js"><link rel="prefetch" href="/assets/js/875.c7426748.js"><link rel="prefetch" href="/assets/js/876.79a98e17.js"><link rel="prefetch" href="/assets/js/877.8fc68050.js"><link rel="prefetch" href="/assets/js/878.f0167292.js"><link rel="prefetch" href="/assets/js/879.c6fff720.js"><link rel="prefetch" href="/assets/js/88.7aaadcb9.js"><link rel="prefetch" href="/assets/js/880.8e668386.js"><link rel="prefetch" href="/assets/js/881.84d6302e.js"><link rel="prefetch" href="/assets/js/882.c2717154.js"><link rel="prefetch" href="/assets/js/883.112400f5.js"><link rel="prefetch" href="/assets/js/884.1f30b225.js"><link rel="prefetch" href="/assets/js/885.a4bf974f.js"><link rel="prefetch" href="/assets/js/886.91178e9e.js"><link rel="prefetch" href="/assets/js/887.4c094a61.js"><link rel="prefetch" href="/assets/js/888.4b6e7927.js"><link rel="prefetch" href="/assets/js/889.67a23d13.js"><link rel="prefetch" href="/assets/js/89.42a35e79.js"><link rel="prefetch" href="/assets/js/890.f9679b0c.js"><link rel="prefetch" href="/assets/js/891.f3dfd4cf.js"><link rel="prefetch" href="/assets/js/892.27b2916e.js"><link rel="prefetch" href="/assets/js/893.a59b8c68.js"><link rel="prefetch" href="/assets/js/894.cc1a6e01.js"><link rel="prefetch" href="/assets/js/895.5894512d.js"><link rel="prefetch" href="/assets/js/896.5abf73b5.js"><link rel="prefetch" href="/assets/js/897.3a6c19e4.js"><link rel="prefetch" href="/assets/js/898.49f2b784.js"><link rel="prefetch" href="/assets/js/899.a0a777d7.js"><link rel="prefetch" href="/assets/js/9.acf6c606.js"><link rel="prefetch" href="/assets/js/90.5930e6b2.js"><link rel="prefetch" href="/assets/js/900.cf4f6b14.js"><link rel="prefetch" href="/assets/js/901.11d65995.js"><link rel="prefetch" href="/assets/js/902.4b18915f.js"><link rel="prefetch" href="/assets/js/903.8a9da459.js"><link rel="prefetch" href="/assets/js/904.9f62c00f.js"><link rel="prefetch" href="/assets/js/905.ad3ec1a4.js"><link rel="prefetch" href="/assets/js/906.a1e99ff8.js"><link rel="prefetch" href="/assets/js/907.51834967.js"><link rel="prefetch" href="/assets/js/908.1879f23f.js"><link rel="prefetch" href="/assets/js/909.c2cada9d.js"><link rel="prefetch" href="/assets/js/91.28cb6842.js"><link rel="prefetch" href="/assets/js/910.5370fdd0.js"><link rel="prefetch" href="/assets/js/911.9676fd40.js"><link rel="prefetch" href="/assets/js/912.49b3639e.js"><link rel="prefetch" href="/assets/js/913.d509f9b1.js"><link rel="prefetch" href="/assets/js/914.11eee49c.js"><link rel="prefetch" href="/assets/js/915.b8c0684d.js"><link rel="prefetch" href="/assets/js/916.2774b90f.js"><link rel="prefetch" href="/assets/js/917.6ab0be4e.js"><link rel="prefetch" href="/assets/js/918.46349863.js"><link rel="prefetch" href="/assets/js/919.cbbba140.js"><link rel="prefetch" href="/assets/js/92.1274e7e6.js"><link rel="prefetch" href="/assets/js/920.116055d2.js"><link rel="prefetch" href="/assets/js/921.ed084465.js"><link rel="prefetch" href="/assets/js/922.dcecfd4d.js"><link rel="prefetch" href="/assets/js/923.3ccda86e.js"><link rel="prefetch" href="/assets/js/924.8989d232.js"><link rel="prefetch" href="/assets/js/925.d3bac5a9.js"><link rel="prefetch" href="/assets/js/926.e8af5111.js"><link rel="prefetch" href="/assets/js/93.37aeca6b.js"><link rel="prefetch" href="/assets/js/94.cf944328.js"><link rel="prefetch" href="/assets/js/95.26097bdf.js"><link rel="prefetch" href="/assets/js/96.c110a835.js"><link rel="prefetch" href="/assets/js/97.1f47b0dd.js"><link rel="prefetch" href="/assets/js/98.4b0af61e.js"><link rel="prefetch" href="/assets/js/99.867d0e14.js">
-    <link rel="stylesheet" href="/assets/css/0.styles.98fde5ff.css">
-  </head>
-  <body class="theme-mode-light">
-    <div id="app" data-server-rendered="true"><div class="theme-container sidebar-open have-rightmenu"><header class="navbar blur"><div title="目录" class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/" class="home-link router-link-active"><img src="/assets/images/avatar.jpg" alt="北鸟南游的博客" class="logo"> <span class="site-name can-hide">北鸟南游的博客</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/" class="nav-link">首页</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="前端技术" class="dropdown-title"><a href="/front/" class="link-title">前端技术</a> <span class="title" style="display:none;">前端技术</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><h4>前端文章</h4> <ul class="dropdown-subitem-wrapper"><li class="dropdown-subitem"><a href="/front/javascript/js/" class="nav-link">JavaScript</a></li><li class="dropdown-subitem"><a href="/front/javascript/nextjs/" class="nav-link">Nextjs</a></li></ul></li><li class="dropdown-item"><h4>界面</h4> <ul class="dropdown-subitem-wrapper"><li class="dropdown-subitem"><a href="/front/interface/html/" class="nav-link">html</a></li><li class="dropdown-subitem"><a href="/front/interface/css/" class="nav-link">css</a></li></ul></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="其它技术" class="dropdown-title"><a href="/other/" class="link-title">其它技术</a> <span class="title" style="display:none;">其它技术</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/other/AI/" class="nav-link">AI</a></li><li class="dropdown-item"><!----> <a href="/other/computer/" class="nav-link">计算机基础</a></li><li class="dropdown-item"><!----> <a href="/other/backend/" class="nav-link">后端语言</a></li><li class="dropdown-item"><!----> <a href="/other/linux/" class="nav-link">linux</a></li><li class="dropdown-item"><!----> <a href="/other/mysql/" class="nav-link">mysql</a></li><li class="dropdown-item"><!----> <a href="/other/tool/" class="nav-link">工具类</a></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="专题小册" class="dropdown-title"><a href="/theme/" class="link-title">专题小册</a> <span class="title" style="display:none;">专题小册</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/theme/interview/" class="nav-link">面试相关</a></li><li class="dropdown-item"><!----> <a href="/theme/graphics/" class="nav-link">图形学入门</a></li><li class="dropdown-item"><!----> <a href="/theme/algorithm/" class="nav-link">入门算法</a></li><li class="dropdown-item"><!----> <a href="/theme/geektime/" class="nav-link">极客专栏</a></li><li class="dropdown-item"><!----> <a href="/theme/mooc/" class="nav-link">慕课专栏</a></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="资源分享" class="dropdown-title"><a href="/share/" class="link-title">资源分享</a> <span class="title" style="display:none;">资源分享</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/share/movie/" class="nav-link">电影资源</a></li><li class="dropdown-item"><!----> <a href="/share/children/" class="nav-link">儿童动漫</a></li><li class="dropdown-item"><!----> <a href="/share/english/" class="nav-link">英文</a></li><li class="dropdown-item"><!----> <a href="/share/chess/" class="nav-link">棋牌益智</a></li><li class="dropdown-item"><!----> <a href="/share/gender/" class="nav-link">两性知识</a></li><li class="dropdown-item"><!----> <a href="/share/healthy/" class="nav-link">健康知识分享</a></li></ul></div></div><div class="nav-item"><a href="/about/" class="nav-link">关于我</a></div><div class="nav-item"><a href="/archives/" class="nav-link">归档</a></div> <a href="https://github.com/shenshuai89/newblog" target="_blank" rel="noopener noreferrer" class="repo-link">
-    GitHub
-    <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></nav></div></header> <div class="sidebar-mask"></div> <div class="sidebar-hover-trigger"></div> <aside class="sidebar" style="display:none;"><!----> <nav class="nav-links"><div class="nav-item"><a href="/" class="nav-link">首页</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="前端技术" class="dropdown-title"><a href="/front/" class="link-title">前端技术</a> <span class="title" style="display:none;">前端技术</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><h4>前端文章</h4> <ul class="dropdown-subitem-wrapper"><li class="dropdown-subitem"><a href="/front/javascript/js/" class="nav-link">JavaScript</a></li><li class="dropdown-subitem"><a href="/front/javascript/nextjs/" class="nav-link">Nextjs</a></li></ul></li><li class="dropdown-item"><h4>界面</h4> <ul class="dropdown-subitem-wrapper"><li class="dropdown-subitem"><a href="/front/interface/html/" class="nav-link">html</a></li><li class="dropdown-subitem"><a href="/front/interface/css/" class="nav-link">css</a></li></ul></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="其它技术" class="dropdown-title"><a href="/other/" class="link-title">其它技术</a> <span class="title" style="display:none;">其它技术</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/other/AI/" class="nav-link">AI</a></li><li class="dropdown-item"><!----> <a href="/other/computer/" class="nav-link">计算机基础</a></li><li class="dropdown-item"><!----> <a href="/other/backend/" class="nav-link">后端语言</a></li><li class="dropdown-item"><!----> <a href="/other/linux/" class="nav-link">linux</a></li><li class="dropdown-item"><!----> <a href="/other/mysql/" class="nav-link">mysql</a></li><li class="dropdown-item"><!----> <a href="/other/tool/" class="nav-link">工具类</a></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="专题小册" class="dropdown-title"><a href="/theme/" class="link-title">专题小册</a> <span class="title" style="display:none;">专题小册</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/theme/interview/" class="nav-link">面试相关</a></li><li class="dropdown-item"><!----> <a href="/theme/graphics/" class="nav-link">图形学入门</a></li><li class="dropdown-item"><!----> <a href="/theme/algorithm/" class="nav-link">入门算法</a></li><li class="dropdown-item"><!----> <a href="/theme/geektime/" class="nav-link">极客专栏</a></li><li class="dropdown-item"><!----> <a href="/theme/mooc/" class="nav-link">慕课专栏</a></li></ul></div></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="资源分享" class="dropdown-title"><a href="/share/" class="link-title">资源分享</a> <span class="title" style="display:none;">资源分享</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/share/movie/" class="nav-link">电影资源</a></li><li class="dropdown-item"><!----> <a href="/share/children/" class="nav-link">儿童动漫</a></li><li class="dropdown-item"><!----> <a href="/share/english/" class="nav-link">英文</a></li><li class="dropdown-item"><!----> <a href="/share/chess/" class="nav-link">棋牌益智</a></li><li class="dropdown-item"><!----> <a href="/share/gender/" class="nav-link">两性知识</a></li><li class="dropdown-item"><!----> <a href="/share/healthy/" class="nav-link">健康知识分享</a></li></ul></div></div><div class="nav-item"><a href="/about/" class="nav-link">关于我</a></div><div class="nav-item"><a href="/archives/" class="nav-link">归档</a></div> <a href="https://github.com/shenshuai89/newblog" target="_blank" rel="noopener noreferrer" class="repo-link">
-    GitHub
-    <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group collapsable depth-0"><a href="/other/backend/" class="sidebar-heading clickable open"><span>后端</span> <span class="arrow down"></span></a> <ul class="sidebar-links sidebar-group-items"><li><a href="/pages/526db7/" class="sidebar-link">300集JAVASE高级精英实战盛宴</a></li><li><a href="/pages/e15a6a/" class="sidebar-link">Docker核心技术视频教程-尚硅谷</a></li><li><a href="/pages/0af4ff/" class="sidebar-link">K8S全栈架构知识分享</a></li><li><a href="/pages/e4bf10/" class="sidebar-link">go+vue开发管理系统</a></li><li><a href="/pages/3517b0/" class="sidebar-link">从零开始掌握PyTorch深度学习</a></li><li><a href="/pages/d94fcb/" class="sidebar-link">全栈网络安全工程师精品班</a></li><li><a href="/pages/596312/" class="sidebar-link">技术大牛手把手打造数据库系统</a></li><li><a href="/pages/8a1cca/" class="sidebar-link">物联网嵌入式开发-从C语言到Linux系统移植</a></li><li><a href="/pages/f439ce/" class="sidebar-link">算法与数据结构-打造编程核心竞争力</a></li><li><a href="/pages/af0a2b/" class="sidebar-link">算法数据结构体系学习班-编辑核心</a></li><li><a href="/pages/1f4da8/" class="sidebar-link">老男孩网络安全方位实战课程</a></li><li><a href="/pages/bdda44/" class="sidebar-link">自动驾驶算法工程师-从入门到精通</a></li><li><a href="/pages/abd59d/" class="sidebar-link">解锁Java并发编程的奥秘</a></li><li><a href="/pages/3dcc86/" class="sidebar-link">计算机网络通关29讲</a></li><li><a href="/pages/17cb2a/" class="sidebar-link">零基础玩转Python移动端爬虫</a></li></ul></section></li><li><section class="sidebar-group collapsable depth-0"><a href="/other/backend/" class="sidebar-heading clickable"><span>计算机基础</span> <span class="arrow right"></span></a> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><a href="/other/linux/" class="sidebar-heading clickable"><span>Linux</span> <span class="arrow right"></span></a> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><a href="/other/mysql/" class="sidebar-heading clickable"><span>Mysql</span> <span class="arrow right"></span></a> <!----></section></li><li><section class="sidebar-group collapsable depth-0"><a href="/other/tool/" class="sidebar-heading clickable"><span>开发工具</span> <span class="arrow right"></span></a> <!----></section></li></ul> </aside> <div><main class="page"><div class="theme-vdoing-wrapper "><div class="articleInfo-wrap" data-v-06225672><div class="articleInfo" data-v-06225672><ul class="breadcrumbs" data-v-06225672><li data-v-06225672><a href="/" title="首页" class="iconfont icon-home router-link-active" data-v-06225672></a></li> <li data-v-06225672><span data-v-06225672>other</span></li><li data-v-06225672><span data-v-06225672>AI</span></li><li data-v-06225672><span data-v-06225672>hermes-agent</span></li></ul> <div class="info" data-v-06225672><div title="作者" class="author iconfont icon-touxiang" data-v-06225672><a href="https://shenshuai89.github.io/" target="_blank" title="作者" class="beLink" data-v-06225672>北鸟南游</a></div> <div title="创建时间" class="date iconfont icon-riqi" data-v-06225672><a href="javascript:;" data-v-06225672>2026-12-28</a></div> <!----></div></div></div> <!----> <div class="content-wrapper"><div class="right-menu-wrapper"><div class="right-menu-margin"><div class="right-menu-title">目录</div> <div class="right-menu-content"></div></div></div> <h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAABKFJREFUSA3tVl1oFVcQnrMbrak3QUgkya1akpJYcrUtIqW1JvFBE9LiQ5v6JmJpolbMg32rVrhgoYK0QiMY6i9Y6EMaW5D+xFJaTYItIuK2Kr3+BJNwkxBj05sQY3b3nM6cs2dv9t7NT/vQJw/sndk5M/PNzJkzewGerP+pAmy+ON8lLzUJgA8ZYxYIYZmGYRnctDaWvJJAmTtfP1pvXsBCCPP8QFcCaRkZYACgDZFO4stNIcBCajEOlmmC9XpJ9bAGCaPaPmzPl32dvLSVu3BWCTQs0XQQ6g0DYgwLIoAZbBCdW/i+781o1VVlm/410mw4h06Y7bIPHNyWDyL4FHkX03Q8SrzNhZTZriieckWt7cL6MM85YcLpsi/7O9/iXFT6MswI0DmmpkSaJ0qLxFIm3+i1THHB3zmBH3PYx9CcykcLOeQVVa7QtdxTgQgEleX2AjHYfwA+2ddV77ruGoJUbhGDI09YSNXyMpUt5ylOzxgbUmtOp7NmbNt8v3arjTBfYELmLUV+M+nSawNNAUqpT3ClJWg5I3BLT+cGW/DXNGCa6tx1aakCGEigArTn4TDIPdrXXYKCZNrHLMCOEPvHBlLQ99s9eHB7EB6NTki73CVPQ2F5MSx/uRQixfmq7rK0wYD8w8E905bnPDfwoWs/rfv93NWN/ZfvwsLIU7A09gxECyISeGJkHAau98L97tuw7NXnoPyNF8FcYGLGKsOs0mN3OEyec9esGW/ZEl945dTP34wlR2FZVQWU1q0Cw8Tr7p+hgLLNL0FPxx/Q35mA8aEUrH6nCgwEl0tn7wUiZYJnNRh6DK4UH/k0lfyrsBKdPVv/AriGIQcEDQZ65LBAGe2Rzui9Ybjz7XUppz1/uKBbyVPGkN3ZAeC6hr0x7Nr38N5+EqkoOm17xpoqR9ohQF55ERSvr4Dkr3chNfC3DMzGJlNBElW8w9nsGQvhNGIzDkXzCg8cLK951xHsFBlTJspJNi3ZFIMF2AeDV3q8DNOB+YHi6QTrChDIWDBRi5U5f+ZMfJLu3ccrqxtdxk4SKH336LFxSmkqefwU5T8fhdSdQf9IVKD6aNiwI/hnmcAZ91isYMJIaCUCx9W098+LgruikeTqzqqxKPUwqJyCPJiyemVVZBOijDGjD38Os0jOiSPL1z3SPjXNANbiNPXAdzTfukjjuknNBbyz3nwgTd3AVFqUJ5hpHlq9MveLnWwttUfoygBmvVjuikxND3znrhsELnZk7k+OjIGxeNEkomyLVta0xxn+HZhjBc4YZ/AFjHjz9u3xRZl2BN4aq9nFwWh16IrQ1aHHEd3j1+4/dB9OtH4e29A2H1DyHQRmOSfQZ1Fy7MHBTGB6J/Djq6p3OxyO2cB+4Car7v/o3GXgfAkj23+x9ID1Teoamo/SXcbvSf2PX7Vc8DdCmE1vN9di+32P9/5YR3vLnhCVGUWBjEkr3yh4H8v9CzmsbdhzOKzsJKM90iFdaTMjRPhGVsakRvOaRidljo6H6G7j+ctrJpsP+4COhDIl0La2+FS4+5mlocBaXY5QnGZysIBYoeSsl5qQzrSj/cgNrfuEzlWBfwA+EjrZyWUvpAAAAABJRU5ErkJggg==">3.3. 容器化与编排是生产部署的必备技能<!----></h1>  <div class="theme-vdoing-content content__default"><p>作者：Summer</p> <h1 id="容器化与编排是生产部署的必备技能"><a href="#容器化与编排是生产部署的必备技能" class="header-anchor">#</a> 容器化与编排是生产部署的必备技能</h1> <p>2026 年 4 月，Hermes Agent 在 GitHub 上的 Star 数突破 2 万，社区里最热门的 Issue 不是“如何实现记忆学习”，而是“怎么在生产环境稳定运行 Agent”。一个能自我进化的 Agent 系统，如果每次重启都丢失记忆、每次流量高峰都 OOM、每次发布都要手动 SSH 登录服务器，那它连及格线都够不上。</p> <p>本章要解决的核心问题就是：<strong>把前两章配置好的模型路由和多终端后端，打包成一个可直接部署到 Kubernetes 的容器化应用</strong>。你将学会编写生产级 Dockerfile、部署到 K8s 并配置自动扩缩容，最终让 Hermes Agent 真正达到“一次部署，长期自运行”的生产标准。</p> <hr> <h2 id="你需要什么"><a href="#你需要什么" class="header-anchor">#</a> 你需要什么</h2> <table><thead><tr><th>资源</th> <th>说明</th></tr></thead> <tbody><tr><td>Docker 环境</td> <td>本地或远程，版本 ≥ 24.0</td></tr> <tr><td>Kubernetes 集群</td> <td>可使用 minikube、MicroK8s 或云服务商集群</td></tr> <tr><td>kubectl 已配置</td> <td>能正常执行 <code>kubectl get nodes</code></td></tr> <tr><td>前一章的配置文件</td> <td><code>config.yaml</code>、<code>models.yaml</code>、<code>routing.yaml</code></td></tr> <tr><td>预计时间</td> <td>45 分钟完成全流程</td></tr></tbody></table> <h2 id="最终成果"><a href="#最终成果" class="header-anchor">#</a> 最终成果</h2> <p>你将得到一个运行在 Kubernetes 中的 Hermes Agent 实例，该实例具备以下能力：</p> <ul><li><strong>容器化运行</strong> ：通过多阶段构建优化镜像体积，非 root 用户运行</li> <li><strong>配置热加载</strong> ：ConfigMap 挂载配置文件，修改后只需重启 Pod</li> <li><strong>数据持久化</strong> ：记忆、会话和技能数据保存在 PersistentVolume 中，Pod 重建不丢失</li> <li><strong>自动扩缩容</strong> ：基于请求并发数的 HPA 在流量高峰自动扩容，低谷回缩</li> <li><strong>资源可控</strong> ：CPU 和内存严格限制，防止 OOM 级联崩溃</li></ul> <blockquote><p><strong>为什么做这个</strong>：上一章我们配好了 15+ 平台的模型路由，但只在本地终端跑过一次——这离生产环境还差一整套基础设施。容器化不是可选项，是 AI Agent 从玩具变成基础设施的最后一道门槛。</p></blockquote> <hr> <h2 id="步骤一-编写生产级-dockerfile"><a href="#步骤一-编写生产级-dockerfile" class="header-anchor">#</a> 步骤一：编写生产级 Dockerfile</h2> <h3 id="多阶段构建-非-root-用户"><a href="#多阶段构建-非-root-用户" class="header-anchor">#</a> 多阶段构建 + 非 root 用户</h3> <p>在项目根目录创建 <code>Dockerfile</code>：</p> <div class="language- line-numbers-mode"><pre class="language-text"><code># Dockerfile
-# ============ 阶段 1: 构建依赖 ============
-FROM python:3.12-slim AS builder
-
-WORKDIR /app
-# 安装系统依赖（编译用）
-RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
-    gcc libffi-dev &amp;&amp; \
-    rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt .
-# 将依赖安装到独立目录，便于后续复制
-RUN pip install --user --no-cache-dir -r requirements.txt
-
-# ============ 阶段 2: 运行镜像 ============
-FROM python:3.12-slim AS runner
-
-# 创建非 root 用户
-RUN groupadd -r hermes &amp;&amp; useradd -r -g hermes -s /bin/false hermes
-
-WORKDIR /app
-
-# 从 builder 复制已安装的依赖
-COPY --from=builder /root/.local /home/hermes/.local
-ENV PATH=/home/hermes/.local/bin:$PATH
-
-# 复制应用代码
-COPY --chown=hermes:hermes . .
-
-# 切换到非 root 用户
-USER hermes
-
-# 健康检查配置
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c &quot;import urllib.request; urllib.request.urlopen('http://localhost:8000/health')&quot; || exit 1
-
-EXPOSE 8000
-
-CMD [&quot;python&quot;, &quot;-m&quot;, &quot;hermes.main&quot;, &quot;serve&quot;]
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br><span class="line-number">35</span><br><span class="line-number">36</span><br><span class="line-number">37</span><br><span class="line-number">38</span><br><span class="line-number">39</span><br></div></div><div class="language- line-numbers-mode"><pre class="language-text"><code># requirements.txt（精简示例）
-fastapi&gt;=0.110.0
-uvicorn[standard]&gt;=0.29.0
-openai&gt;=1.30.0
-anthropic&gt;=0.39.0
-redis&gt;=5.0.0
-prometheus-client&gt;=0.20.0
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br></div></div><p><strong>预期结果</strong>：执行 <code>docker build -t hermes-agent:v1 .</code> 后镜像构建成功，且 <code>docker images</code> 显示镜像体积显著小于直接使用 <code>python:3.12</code> 基础镜像。</p> <blockquote><p><strong>踩坑经验</strong>：有人会问为什么不把 <code>COPY . .</code> 放在 builder 阶段更早的位置。因为 Docker 层缓存机制——如果先复制代码再 <code>pip install</code>，每次代码改动都会触发依赖重新安装，白白浪费数分钟的构建时间。依赖复制和安装必须放在代码复制之前。</p></blockquote> <hr> <h2 id="步骤二-准备-kubernetes-部署清单"><a href="#步骤二-准备-kubernetes-部署清单" class="header-anchor">#</a> 步骤二：准备 Kubernetes 部署清单</h2> <h3 id="deployment-configmap-persistentvolume"><a href="#deployment-configmap-persistentvolume" class="header-anchor">#</a> Deployment + ConfigMap + PersistentVolume</h3> <p>我们将创建一个完整的 K8s 部署文件 <code>k8s/manifest.yaml</code>，按资源类型拆解如下。</p> <p><strong>ConfigMap — 将配置文件注入 Pod</strong></p> <div class="language- line-numbers-mode"><pre class="language-text"><code># k8s/manifest.yaml（ConfigMap 部分）
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: hermes-config
-  namespace: hermes
-data:
-  config.yaml: |
-    # 从宿主机 config.yaml 直接粘贴内容
-    # 注意：这里不能包含 API Key 等敏感信息——那些用 Secret 注入
-    run_mode: production
-    log_level: info
-    agent:
-      max_rounds: 50
-      nudge_interval: 10
-  models.yaml: |
-    # 粘贴 models.yaml 内容
-    providers:
-      - name: openai
-        api_base: &quot;https://api.openai.com/v1&quot;
-        default_model: gpt-4o
-      - name: anthropic
-        api_base: &quot;https://api.anthropic.com/v1&quot;
-        default_model: claude-sonnet-4-20250514
-  routing.yaml: |
-    # 粘贴 routing.yaml 内容（从上一章的配置复制过来）
-    default_strategy: least_latency
-    backends:
-      - platform: openai
-        weight: 60
-      - platform: anthropic
-        weight: 40
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br></div></div><p><strong>Secret — 存储 API Key 等敏感信息</strong></p> <div class="language- line-numbers-mode"><pre class="language-text"><code># 用 kubectl 创建，不要写在 YAML 文件中
-# kubectl create secret generic hermes-secrets \
-#   --from-literal=OPENAI_API_KEY=sk-xxx \
-#   --from-literal=ANTHROPIC_API_KEY=sk-ant-xxx \
-#   -n hermes
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br></div></div><p><strong>Deployment — 定义 Pod 运行形态</strong></p> <div class="language- line-numbers-mode"><pre class="language-text"><code># k8s/manifest.yaml（Deployment 部分）
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: hermes-agent
-  namespace: hermes
-  labels:
-    app: hermes-agent
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: hermes-agent
-  template:
-    metadata:
-      labels:
-        app: hermes-agent
-    spec:
-      # 安全上下文 — 非 root 运行
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
-
-      # 等待 30 秒后开始健康检查
-      containers:
-      - name: hermes-agent
-        image: hermes-agent:v1
-        imagePullPolicy: IfNotPresent
-        ports:
-        - containerPort: 8000
-          name: http
-
-        # 从 ConfigMap 挂载配置文件
-        volumeMounts:
-        - name: config
-          mountPath: /app/config
-          readOnly: true
-        - name: data
-          mountPath: /opt/data    # Hermes 默认数据目录
-
-        # 注入环境变量（来自 Secret）
-        envFrom:
-        - secretRef:
-            name: hermes-secrets
-
-        # 健康检查
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 8000
-          initialDelaySeconds: 30
-          periodSeconds: 15
-        readinessProbe:
-          httpGet:
-            path: /ready
-            port: 8000
-          initialDelaySeconds: 10
-          periodSeconds: 10
-
-        # 资源限制 — 防止 OOM
-        resources:
-          requests:
-            cpu: &quot;500m&quot;
-            memory: &quot;512Mi&quot;
-          limits:
-            cpu: &quot;2000m&quot;
-            memory: &quot;2Gi&quot;
-
-      volumes:
-      - name: config
-        configMap:
-          name: hermes-config
-      - name: data
-        persistentVolumeClaim:
-          claimName: hermes-data-pvc
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br><span class="line-number">35</span><br><span class="line-number">36</span><br><span class="line-number">37</span><br><span class="line-number">38</span><br><span class="line-number">39</span><br><span class="line-number">40</span><br><span class="line-number">41</span><br><span class="line-number">42</span><br><span class="line-number">43</span><br><span class="line-number">44</span><br><span class="line-number">45</span><br><span class="line-number">46</span><br><span class="line-number">47</span><br><span class="line-number">48</span><br><span class="line-number">49</span><br><span class="line-number">50</span><br><span class="line-number">51</span><br><span class="line-number">52</span><br><span class="line-number">53</span><br><span class="line-number">54</span><br><span class="line-number">55</span><br><span class="line-number">56</span><br><span class="line-number">57</span><br><span class="line-number">58</span><br><span class="line-number">59</span><br><span class="line-number">60</span><br><span class="line-number">61</span><br><span class="line-number">62</span><br><span class="line-number">63</span><br><span class="line-number">64</span><br><span class="line-number">65</span><br><span class="line-number">66</span><br><span class="line-number">67</span><br><span class="line-number">68</span><br><span class="line-number">69</span><br><span class="line-number">70</span><br><span class="line-number">71</span><br><span class="line-number">72</span><br><span class="line-number">73</span><br><span class="line-number">74</span><br><span class="line-number">75</span><br><span class="line-number">76</span><br></div></div><p><strong>PersistentVolumeClaim — 持久化记忆数据</strong></p> <div class="language- line-numbers-mode"><pre class="language-text"><code># k8s/manifest.yaml（PVC 部分）
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: hermes-data-pvc
-  namespace: hermes
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-  # 如果使用默认 StorageClass 可省略 storageClassName
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br></div></div><p><strong>Service — 暴露服务</strong></p> <div class="language- line-numbers-mode"><pre class="language-text"><code># k8s/manifest.yaml（Service 部分）
-apiVersion: v1
-kind: Service
-metadata:
-  name: hermes-service
-  namespace: hermes
-spec:
-  selector:
-    app: hermes-agent
-  ports:
-  - port: 80
-    targetPort: 8000
-    protocol: TCP
-  type: ClusterIP
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br></div></div><p><strong>预期结果</strong>：<code>kubectl apply -f k8s/manifest.yaml</code> 后，<code>kubectl get pods -n hermes</code> 显示 2 个 Pod 运行中，<code>kubectl logs -n hermes &lt;pod-name&gt;</code> 输出正常启动日志。</p> <blockquote><p><strong>踩坑经验</strong>：首次部署后 Pod 反复 CrashLoopBackOff？几乎都是两个原因：一是 API Key 没有正确注入（用 <code>kubectl describe pod</code> 检查 Secret 挂载），二是 ConfigMap 中的 YAML 缩进错误（缩进必须与原始文件完全一致，K8s 不会做任何格式修正）。</p></blockquote> <hr> <h2 id="步骤三-配置自动扩缩容与资源限制"><a href="#步骤三-配置自动扩缩容与资源限制" class="header-anchor">#</a> 步骤三：配置自动扩缩容与资源限制</h2> <h3 id="hpa-基于并发请求数弹性伸缩"><a href="#hpa-基于并发请求数弹性伸缩" class="header-anchor">#</a> HPA — 基于并发请求数弹性伸缩</h3> <p>Hermes Agent 的请求处理能力与 LLM API 响应延迟强相关，不适合用 CPU/内存作为扩缩容指标——更好的选择是<strong>并发请求数</strong>。</p> <div class="language- line-numbers-mode"><pre class="language-text"><code># k8s/hpa.yaml
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: hermes-hpa
-  namespace: hermes
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: hermes-agent
-  minReplicas: 2
-  maxReplicas: 10
-  metrics:
-  - type: Pods
-    pods:
-      metric:
-        name: hermes_concurrent_requests    # 自定义指标
-      target:
-        type: AverageValue
-        averageValue: 5                     # 每 Pod 平均 5 个并发请求时扩容
-  behavior:
-    scaleDown:
-      stabilizationWindowSeconds: 300       # 5 分钟内不缩减
-      policies:
-      - type: Percent
-        value: 50                           # 每次缩减不超过 50%
-        periodSeconds: 60
-    scaleUp:
-      stabilizationWindowSeconds: 30
-      policies:
-      - type: Percent
-        value: 100
-        periodSeconds: 15
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br></div></div><p>自定义指标 <code>hermes_concurrent_requests</code> 需要配合 Prometheus Adapter 暴露给 K8s Metrics API。如果暂时没有自定义指标基础设施，可以先使用资源指标作为过渡：</p> <div class="language- line-numbers-mode"><pre class="language-text"><code>  # 备选：同时使用 CPU 指标，避免 scaling 滞后
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 75
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br></div></div><p><strong>预期结果</strong>：使用 <code>ab</code> 或 <code>wrk</code> 对 Hermes Service 发起并发请求后，<code>kubectl get hpa -n hermes</code> 观察到副本数自动增加。</p> <hr> <h2 id="步骤四-部署到集群并验证"><a href="#步骤四-部署到集群并验证" class="header-anchor">#</a> 步骤四：部署到集群并验证</h2> <p>现在执行全流程部署：</p> <div class="language- line-numbers-mode"><pre class="language-text"><code># 1. 创建命名空间
-kubectl create namespace hermes
-
-# 2. 创建 Secret（替换为你自己的 API Key）
-kubectl create secret generic hermes-secrets \
-  --from-literal=OPENAI_API_KEY=sk-xxx \
-  --from-literal=ANTHROPIC_API_KEY=sk-ant-xxx \
-  -n hermes
-
-# 3. 应用清单文件
-kubectl apply -f k8s/manifest.yaml
-
-# 4. 等待 Pod 就绪
-kubectl wait --for=condition=ready pod -l app=hermes-agent -n hermes --timeout=120s
-
-# 5. 验证状态
-kubectl get all -n hermes
-
-# 输出示例：
-# NAME                                READY   STATUS    RESTARTS   AGE
-# pod/hermes-agent-7b8c5f9d6-4xk2j   1/1     Running   0          45s
-# pod/hermes-agent-7b8c5f9d6-9n3pq   1/1     Running   0          45s
-#
-# NAME                      TYPE        CLUSTER-IP      PORT(S)   AGE
-# service/hermes-service    ClusterIP   10.96.118.42    80/TCP    50s
-#
-# NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
-# deployment.apps/hermes-agent   2/2     2            2           50s
-
-# 6. 测试访问（端口转发到本地）
-kubectl port-forward -n hermes service/hermes-service 8080:80
-
-# 7. 在新终端发起测试请求
-curl -X POST http://localhost:8080/v1/chat/completions \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;今天是几号？&quot;}],&quot;model&quot;:&quot;gpt-4o&quot;}'
-</code></pre> <div class="line-numbers-wrapper"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br><span class="line-number">35</span><br><span class="line-number">36</span><br></div></div><p><strong>预期结果</strong>：返回 200 状态码和 LLM 的对话响应。</p> <hr> <h2 id="回顾"><a href="#回顾" class="header-anchor">#</a> 回顾</h2> <table><thead><tr><th>步骤</th> <th>做了什么</th> <th>耗时</th></tr></thead> <tbody><tr><td>Dockerfile</td> <td>用多阶段构建 + 非 root 用户 + 健康检查封装了 Hermes Agent</td> <td>~15 分钟</td></tr> <tr><td>K8s 清单</td> <td>编写了 Deployment、ConfigMap、Secret、PVC 和 Service</td> <td>~15 分钟</td></tr> <tr><td>HPA 配置</td> <td>基于并发请求数设置了自动扩缩容策略</td> <td>~10 分钟</td></tr> <tr><td>部署验证</td> <td>部署到集群并测试了 API 调用</td> <td>~5 分钟</td></tr></tbody></table> <p>到此为止，你的 Hermes Agent 已经具备了生产部署的三个底线能力：<strong>容器化运行、持久化存储、自动伸缩</strong>。</p> <hr> <h2 id="行动清单"><a href="#行动清单" class="header-anchor">#</a> 行动清单</h2> <ol><li>用本章的 Dockerfile 模板在你自己的项目中构建镜像，确认健康检查端点可用</li> <li>将上一章的 <code>routing.yaml</code> 内容迁移到 ConfigMap，注意处理 YAML 缩进</li> <li>先用 <code>minikube</code> 本地部署一遍，执行 <code>curl</code> 和并发测试验证</li> <li>修改 HPA 的 <code>averageValue</code> 阈值，观察扩容和缩容的实际触发时间</li> <li>检查 <code>/opt/data</code> 目录中的数据是否因 Pod 重启而丢失，确认 PVC 挂载正确</li></ol> <hr> <p>在下一章《监控与日志体系确保 Agent 在生产环境可观测》中，我们将为这个已经跑在 Kubernetes 上的 Hermes 实例接入 Prometheus 指标收集和 Grafana 可视化面板，并配置日志聚合管道——让你在 3 个 Pod 自动扩缩到 10 个时，依然能清楚看到每条对话请求走了哪个模型后端、延迟分布如何、记忆写入是否正常。</p></div></div> <div class="page-slot page-slot-bottom"><!-- 横向自适应 -->
-      <div style="
-        margin: 24px 0 16px;
-        padding: 8px 12px;
-        border-top: 1px solid rgba(0,0,0,0.08);
-        text-align: center;
-      ">
-        <span style="
-          font-size: 12px;
-          color: #888;
-          letter-spacing: 1px;
-        ">广告 / Advertisement</span>
-      </div>
-      <ins class="adsbygoogle"
-          style="display:block;"
-          data-ad-client="ca-pub-7102294115613821"
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-          data-ad-slot="3620184722"></ins>
-      <script>
-        document.addEventListener("DOMContentLoaded", function() {
-          setTimeout(function() {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-          }, 500); // 等待 Vue 渲染完成
-        });
-      </script>
-     <div 
-      style="
-        width: 100%;
-        background-color: #333;
-        color: #ddd;
-        padding: 12px 15px;
-        font-size: 14px;
-        text-align: center;
-        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-        position: relative;
-        bottom: 0;
-        left: 0;
-        right: 0;
-      "
-    >
-        本站部分内容来源网络转载，如有侵权，请联系删除；<strong style="color: #ff6b6b;">本站不负任何版权责任</strong>！
-    </div></div> <div class="page-edit"><div class="edit-link"><a href="https://github.com/shenshuai89/newblog/edit/master/docs/other/AI/hermes-agent/03-03 容器化与编排是生产部署的必备技能.md" target="_blank" rel="noopener noreferrer">编辑</a> <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></div> <!----> <div class="last-updated"><span class="prefix">上次更新:</span> <span class="time">2026/12/29, 01:48:25</span></div></div> <div class="page-nav-wapper"><!----> <!----></div></div> <div class="article-list"><div class="article-title"><a href="/archives/" class="iconfont icon-bi">最近更新</a></div> <div class="article-wrapper"><dl><dd>01</dd> <dt><a href="/" class="router-link-active"><div>
-            Home
-            <!----></div></a> <span class="date"></span></dt></dl><dl><dd>02</dd> <dt><a href="/pages/aiba865c29/"><div>
-            开篇词｜框架正在坍塌：像写操作系统一样，复刻 OpenClaw 的底层 Harness
-            <!----></div></a> <span class="date">12-28</span></dt></dl><dl><dd>03</dd> <dt><a href="/pages/ai4282f693/"><div>
-            01｜架构演进：从 Framework 到 Harness，Agent 到底需要怎样的底层支撑？
-            <!----></div></a> <span class="date">12-28</span></dt></dl> <dl><dd></dd> <dt><a href="/archives/" class="more">更多文章&gt;</a></dt></dl></div></div></main></div> <div class="footer"><div class="icons"><a href="https://juejin.cn/user/1662117314561255/posts" title="发邮件" target="_blank" class="iconfont icon-juejin"></a><a href="https://github.com/shenshuai89" title="GitHub" target="_blank" class="iconfont icon-github"></a><a href="https://www.yuque.com/shenshuai89/front" title="语雀" target="_blank" class="iconfont icon-yuque"></a></div> 
-  Theme by
-  <a href="https://github.com/xugaoyi/vuepress-theme-vdoing" target="_blank" title="本站主题">Vdoing</a> 
-    | Copyright © 2018-2026
-    <span>北鸟南游</span></div> <div class="buttons"><div title="返回顶部" class="button blur go-to-top iconfont icon-fanhuidingbu" style="display:none;"></div> <div title="去评论" class="button blur go-to-comment iconfont icon-pinglun" style="display:none;"></div> <div title="主题模式" class="button blur theme-mode-but iconfont icon-zhuti"><ul class="select-box" style="display:none;"><li class="iconfont icon-zidong">
-          跟随系统
-        </li><li class="iconfont icon-rijianmoshi">
-          浅色模式
-        </li><li class="iconfont icon-yejianmoshi">
-          深色模式
-        </li><li class="iconfont icon-yuedu">
-          阅读模式
-        </li></ul></div></div> <!----> <!----> <!----></div><div class="global-ui"></div></div>
-    <script src="/assets/js/app.560210fe.js" defer></script><script src="/assets/js/2.3e722366.js" defer></script><script src="/assets/js/435.0290b27d.js" defer></script>
-  </body>
-</html>
+    </script><!-- Google AdSense --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7102294115613821" crossorigin="anonymous"></script><link rel="stylesheet" href="/_astro/_dir_.B-A5G-Y3.css"></head> <body> <header class="site-header" id="site-header" data-astro-cid-3ef6ksr2> <div class="header-inner" data-astro-cid-3ef6ksr2> <a class="brand" href="/" aria-label="北鸟南游的博客 首页" data-astro-cid-3ef6ksr2> <img class="brand-logo" src="/assets/images/avatar.jpg" alt="北鸟南游" width="34" height="34" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>北鸟<b data-astro-cid-3ef6ksr2>南游</b></span> </a> <nav class="nav" id="site-nav" aria-label="主导航" data-astro-cid-3ef6ksr2> <div class="nav-item" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/" data-astro-cid-3ef6ksr2> 首页 </a>  </div><div class="nav-item has-children" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/front/" aria-haspopup="true" data-astro-cid-3ef6ksr2> 前端技术 </a> <div class="dropdown" data-astro-cid-3ef6ksr2> <a href="/front/javascript/js/" data-astro-cid-3ef6ksr2>JavaScript</a><a href="/front/javascript/vue/" data-astro-cid-3ef6ksr2>Vue</a><a href="/front/javascript/react/" data-astro-cid-3ef6ksr2>React</a><a href="/front/javascript/node/" data-astro-cid-3ef6ksr2>Node</a><a href="/front/javascript/nextjs/" data-astro-cid-3ef6ksr2>Next.js</a><a href="/front/interface/html/" data-astro-cid-3ef6ksr2>HTML</a><a href="/front/interface/css/" data-astro-cid-3ef6ksr2>CSS</a> </div> </div><div class="nav-item has-children" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/other/" aria-haspopup="true" data-astro-cid-3ef6ksr2> 其它技术 </a> <div class="dropdown" data-astro-cid-3ef6ksr2> <a href="/other/AI/" data-astro-cid-3ef6ksr2>AI</a><a href="/other/computer/" data-astro-cid-3ef6ksr2>计算机基础</a><a href="/other/backend/" data-astro-cid-3ef6ksr2>后端语言</a><a href="/other/linux/" data-astro-cid-3ef6ksr2>Linux</a><a href="/other/mysql/" data-astro-cid-3ef6ksr2>MySQL</a><a href="/other/tool/" data-astro-cid-3ef6ksr2>工具类</a> </div> </div><div class="nav-item has-children" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/theme/" aria-haspopup="true" data-astro-cid-3ef6ksr2> 专题小册 </a> <div class="dropdown" data-astro-cid-3ef6ksr2> <a href="/theme/interview/" data-astro-cid-3ef6ksr2>面试相关</a><a href="/theme/graphics/" data-astro-cid-3ef6ksr2>图形学入门</a><a href="/theme/algorithm/" data-astro-cid-3ef6ksr2>入门算法</a><a href="/theme/geektime/" data-astro-cid-3ef6ksr2>极客专栏</a><a href="/theme/mooc/" data-astro-cid-3ef6ksr2>慕课专栏</a> </div> </div><div class="nav-item has-children" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/share/" aria-haspopup="true" data-astro-cid-3ef6ksr2> 资源分享 </a> <div class="dropdown" data-astro-cid-3ef6ksr2> <a href="/share/movie/" data-astro-cid-3ef6ksr2>电影资源</a><a href="/share/children/" data-astro-cid-3ef6ksr2>儿童动漫</a><a href="/share/english/" data-astro-cid-3ef6ksr2>英文</a><a href="/share/chess/" data-astro-cid-3ef6ksr2>棋牌益智</a><a href="/share/gender/" data-astro-cid-3ef6ksr2>两性知识</a><a href="/share/healthy/" data-astro-cid-3ef6ksr2>健康知识分享</a> </div> </div><div class="nav-item" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/about/" data-astro-cid-3ef6ksr2> 关于我 </a>  </div><div class="nav-item" data-astro-cid-3ef6ksr2> <a class="nav-link" href="/archives/" data-astro-cid-3ef6ksr2> 归档 </a>  </div> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <a class="icon-btn" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-3ef6ksr2> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="7" data-astro-cid-3ef6ksr2></circle> <line x1="21" y1="21" x2="16.5" y2="16.5" data-astro-cid-3ef6ksr2></line> </svg> </a> <button class="icon-btn" id="theme-toggle" aria-label="切换主题" title="切换明暗主题" data-astro-cid-3ef6ksr2> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-3ef6ksr2><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-3ef6ksr2></path></svg> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-3ef6ksr2><circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-3ef6ksr2></path></svg> </button> <a class="gh-btn" href="https://github.com/shenshuai89" target="_blank" rel="noopener noreferrer" title="GitHub" data-astro-cid-3ef6ksr2> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg> <span data-astro-cid-3ef6ksr2>GitHub</span> </a> <button class="icon-btn menu-btn" id="menu-toggle" aria-label="菜单" aria-expanded="false" data-astro-cid-3ef6ksr2> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-3ef6ksr2><path d="M3 6h18M3 12h18M3 18h18" data-astro-cid-3ef6ksr2></path></svg> </button> </div> </div> </header>   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.3. 容器化与编排是生产部署的必备技能","datePublished":"2026-12-28","author":{"@type":"Person","name":"北鸟南游","url":"https://shenshuai89.github.io/"},"inLanguage":"zh-CN"}</script> <div class="page-shell"> <div class="article-layout"> <article> <header class="article-header"> <nav class="breadcrumb" aria-label="面包屑"> <a href="/">首页</a><span class="sep">/</span><a href="/other/">其它技术</a><span class="sep">/</span><a href="/other/AI/">AI</a><span class="sep">/</span><span class="current">Hermes Agent 系统设计与工程落地</span> </nav> <h1 class="article-title">3.3. 容器化与编排是生产部署的必备技能</h1> <div class="article-meta"> <span>
+发布于 <time datetime="2026-12-28" data-pagefind-meta="date">2026 年 12 月 28 日</time> </span> <span class="dot" aria-hidden="true"></span> <span>北鸟南游</span>  <span class="dot" aria-hidden="true"></span> <a class="chip" href="/other/AI/hermes-agent/">Hermes Agent 系统设计与工程落地</a>  </div> </header> <div class="prose" data-pagefind-body> <p>作者：Summer</p>
+<h1 id="容器化与编排是生产部署的必备技能">容器化与编排是生产部署的必备技能</h1>
+<p>2026 年 4 月，Hermes Agent 在 GitHub 上的 Star 数突破 2 万，社区里最热门的 Issue 不是“如何实现记忆学习”，而是“怎么在生产环境稳定运行 Agent”。一个能自我进化的 Agent 系统，如果每次重启都丢失记忆、每次流量高峰都 OOM、每次发布都要手动 SSH 登录服务器，那它连及格线都够不上。</p>
+<p>本章要解决的核心问题就是：<strong>把前两章配置好的模型路由和多终端后端，打包成一个可直接部署到 Kubernetes 的容器化应用</strong>。你将学会编写生产级 Dockerfile、部署到 K8s 并配置自动扩缩容，最终让 Hermes Agent 真正达到“一次部署，长期自运行”的生产标准。</p>
+<hr>
+<h2 id="你需要什么">你需要什么</h2>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker 环境</td>
+<td>本地或远程，版本 ≥ 24.0</td>
+</tr>
+<tr>
+<td>Kubernetes 集群</td>
+<td>可使用 minikube、MicroK8s 或云服务商集群</td>
+</tr>
+<tr>
+<td>kubectl 已配置</td>
+<td>能正常执行 <code>kubectl get nodes</code></td>
+</tr>
+<tr>
+<td>前一章的配置文件</td>
+<td><code>config.yaml</code>、<code>models.yaml</code>、<code>routing.yaml</code></td>
+</tr>
+<tr>
+<td>预计时间</td>
+<td>45 分钟完成全流程</td>
+</tr>
+</tbody>
+</table>
+<h2 id="最终成果">最终成果</h2>
+<p>你将得到一个运行在 Kubernetes 中的 Hermes Agent 实例，该实例具备以下能力：</p>
+<ul>
+<li><strong>容器化运行</strong> ：通过多阶段构建优化镜像体积，非 root 用户运行</li>
+<li><strong>配置热加载</strong> ：ConfigMap 挂载配置文件，修改后只需重启 Pod</li>
+<li><strong>数据持久化</strong> ：记忆、会话和技能数据保存在 PersistentVolume 中，Pod 重建不丢失</li>
+<li><strong>自动扩缩容</strong> ：基于请求并发数的 HPA 在流量高峰自动扩容，低谷回缩</li>
+<li><strong>资源可控</strong> ：CPU 和内存严格限制，防止 OOM 级联崩溃</li>
+</ul>
+<blockquote>
+<p><strong>为什么做这个</strong>：上一章我们配好了 15+ 平台的模型路由，但只在本地终端跑过一次——这离生产环境还差一整套基础设施。容器化不是可选项，是 AI Agent 从玩具变成基础设施的最后一道门槛。</p>
+</blockquote>
+<hr>
+<h2 id="步骤一编写生产级-dockerfile">步骤一：编写生产级 Dockerfile</h2>
+<h3 id="多阶段构建--非-root-用户">多阶段构建 + 非 root 用户</h3>
+<p>在项目根目录创建 <code>Dockerfile</code>：</p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># Dockerfile</span></span>
+<span class="line"><span># ============ 阶段 1: 构建依赖 ============</span></span>
+<span class="line"><span>FROM python:3.12-slim AS builder</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>WORKDIR /app</span></span>
+<span class="line"><span># 安装系统依赖（编译用）</span></span>
+<span class="line"><span>RUN apt-get update &#x26;&#x26; apt-get install -y --no-install-recommends \</span></span>
+<span class="line"><span>    gcc libffi-dev &#x26;&#x26; \</span></span>
+<span class="line"><span>    rm -rf /var/lib/apt/lists/*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>COPY requirements.txt .</span></span>
+<span class="line"><span># 将依赖安装到独立目录，便于后续复制</span></span>
+<span class="line"><span>RUN pip install --user --no-cache-dir -r requirements.txt</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># ============ 阶段 2: 运行镜像 ============</span></span>
+<span class="line"><span>FROM python:3.12-slim AS runner</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 创建非 root 用户</span></span>
+<span class="line"><span>RUN groupadd -r hermes &#x26;&#x26; useradd -r -g hermes -s /bin/false hermes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>WORKDIR /app</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 从 builder 复制已安装的依赖</span></span>
+<span class="line"><span>COPY --from=builder /root/.local /home/hermes/.local</span></span>
+<span class="line"><span>ENV PATH=/home/hermes/.local/bin:$PATH</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 复制应用代码</span></span>
+<span class="line"><span>COPY --chown=hermes:hermes . .</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 切换到非 root 用户</span></span>
+<span class="line"><span>USER hermes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 健康检查配置</span></span>
+<span class="line"><span>HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \</span></span>
+<span class="line"><span>    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>EXPOSE 8000</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CMD ["python", "-m", "hermes.main", "serve"]</span></span></code></pre>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># requirements.txt（精简示例）</span></span>
+<span class="line"><span>fastapi>=0.110.0</span></span>
+<span class="line"><span>uvicorn[standard]>=0.29.0</span></span>
+<span class="line"><span>openai>=1.30.0</span></span>
+<span class="line"><span>anthropic>=0.39.0</span></span>
+<span class="line"><span>redis>=5.0.0</span></span>
+<span class="line"><span>prometheus-client>=0.20.0</span></span></code></pre>
+<p><strong>预期结果</strong>：执行 <code>docker build -t hermes-agent:v1 .</code> 后镜像构建成功，且 <code>docker images</code> 显示镜像体积显著小于直接使用 <code>python:3.12</code> 基础镜像。</p>
+<blockquote>
+<p><strong>踩坑经验</strong>：有人会问为什么不把 <code>COPY . .</code> 放在 builder 阶段更早的位置。因为 Docker 层缓存机制——如果先复制代码再 <code>pip install</code>，每次代码改动都会触发依赖重新安装，白白浪费数分钟的构建时间。依赖复制和安装必须放在代码复制之前。</p>
+</blockquote>
+<hr>
+<h2 id="步骤二准备-kubernetes-部署清单">步骤二：准备 Kubernetes 部署清单</h2>
+<h3 id="deployment--configmap--persistentvolume">Deployment + ConfigMap + PersistentVolume</h3>
+<p>我们将创建一个完整的 K8s 部署文件 <code>k8s/manifest.yaml</code>，按资源类型拆解如下。</p>
+<p><strong>ConfigMap — 将配置文件注入 Pod</strong></p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># k8s/manifest.yaml（ConfigMap 部分）</span></span>
+<span class="line"><span>apiVersion: v1</span></span>
+<span class="line"><span>kind: ConfigMap</span></span>
+<span class="line"><span>metadata:</span></span>
+<span class="line"><span>  name: hermes-config</span></span>
+<span class="line"><span>  namespace: hermes</span></span>
+<span class="line"><span>data:</span></span>
+<span class="line"><span>  config.yaml: |</span></span>
+<span class="line"><span>    # 从宿主机 config.yaml 直接粘贴内容</span></span>
+<span class="line"><span>    # 注意：这里不能包含 API Key 等敏感信息——那些用 Secret 注入</span></span>
+<span class="line"><span>    run_mode: production</span></span>
+<span class="line"><span>    log_level: info</span></span>
+<span class="line"><span>    agent:</span></span>
+<span class="line"><span>      max_rounds: 50</span></span>
+<span class="line"><span>      nudge_interval: 10</span></span>
+<span class="line"><span>  models.yaml: |</span></span>
+<span class="line"><span>    # 粘贴 models.yaml 内容</span></span>
+<span class="line"><span>    providers:</span></span>
+<span class="line"><span>      - name: openai</span></span>
+<span class="line"><span>        api_base: "https://api.openai.com/v1"</span></span>
+<span class="line"><span>        default_model: gpt-4o</span></span>
+<span class="line"><span>      - name: anthropic</span></span>
+<span class="line"><span>        api_base: "https://api.anthropic.com/v1"</span></span>
+<span class="line"><span>        default_model: claude-sonnet-4-20250514</span></span>
+<span class="line"><span>  routing.yaml: |</span></span>
+<span class="line"><span>    # 粘贴 routing.yaml 内容（从上一章的配置复制过来）</span></span>
+<span class="line"><span>    default_strategy: least_latency</span></span>
+<span class="line"><span>    backends:</span></span>
+<span class="line"><span>      - platform: openai</span></span>
+<span class="line"><span>        weight: 60</span></span>
+<span class="line"><span>      - platform: anthropic</span></span>
+<span class="line"><span>        weight: 40</span></span></code></pre>
+<p><strong>Secret — 存储 API Key 等敏感信息</strong></p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># 用 kubectl 创建，不要写在 YAML 文件中</span></span>
+<span class="line"><span># kubectl create secret generic hermes-secrets \</span></span>
+<span class="line"><span>#   --from-literal=OPENAI_API_KEY=sk-xxx \</span></span>
+<span class="line"><span>#   --from-literal=ANTHROPIC_API_KEY=sk-ant-xxx \</span></span>
+<span class="line"><span>#   -n hermes</span></span></code></pre>
+<p><strong>Deployment — 定义 Pod 运行形态</strong></p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># k8s/manifest.yaml（Deployment 部分）</span></span>
+<span class="line"><span>apiVersion: apps/v1</span></span>
+<span class="line"><span>kind: Deployment</span></span>
+<span class="line"><span>metadata:</span></span>
+<span class="line"><span>  name: hermes-agent</span></span>
+<span class="line"><span>  namespace: hermes</span></span>
+<span class="line"><span>  labels:</span></span>
+<span class="line"><span>    app: hermes-agent</span></span>
+<span class="line"><span>spec:</span></span>
+<span class="line"><span>  replicas: 2</span></span>
+<span class="line"><span>  selector:</span></span>
+<span class="line"><span>    matchLabels:</span></span>
+<span class="line"><span>      app: hermes-agent</span></span>
+<span class="line"><span>  template:</span></span>
+<span class="line"><span>    metadata:</span></span>
+<span class="line"><span>      labels:</span></span>
+<span class="line"><span>        app: hermes-agent</span></span>
+<span class="line"><span>    spec:</span></span>
+<span class="line"><span>      # 安全上下文 — 非 root 运行</span></span>
+<span class="line"><span>      securityContext:</span></span>
+<span class="line"><span>        runAsUser: 1000</span></span>
+<span class="line"><span>        runAsGroup: 1000</span></span>
+<span class="line"><span>        fsGroup: 1000</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>      # 等待 30 秒后开始健康检查</span></span>
+<span class="line"><span>      containers:</span></span>
+<span class="line"><span>      - name: hermes-agent</span></span>
+<span class="line"><span>        image: hermes-agent:v1</span></span>
+<span class="line"><span>        imagePullPolicy: IfNotPresent</span></span>
+<span class="line"><span>        ports:</span></span>
+<span class="line"><span>        - containerPort: 8000</span></span>
+<span class="line"><span>          name: http</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>        # 从 ConfigMap 挂载配置文件</span></span>
+<span class="line"><span>        volumeMounts:</span></span>
+<span class="line"><span>        - name: config</span></span>
+<span class="line"><span>          mountPath: /app/config</span></span>
+<span class="line"><span>          readOnly: true</span></span>
+<span class="line"><span>        - name: data</span></span>
+<span class="line"><span>          mountPath: /opt/data    # Hermes 默认数据目录</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>        # 注入环境变量（来自 Secret）</span></span>
+<span class="line"><span>        envFrom:</span></span>
+<span class="line"><span>        - secretRef:</span></span>
+<span class="line"><span>            name: hermes-secrets</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>        # 健康检查</span></span>
+<span class="line"><span>        livenessProbe:</span></span>
+<span class="line"><span>          httpGet:</span></span>
+<span class="line"><span>            path: /health</span></span>
+<span class="line"><span>            port: 8000</span></span>
+<span class="line"><span>          initialDelaySeconds: 30</span></span>
+<span class="line"><span>          periodSeconds: 15</span></span>
+<span class="line"><span>        readinessProbe:</span></span>
+<span class="line"><span>          httpGet:</span></span>
+<span class="line"><span>            path: /ready</span></span>
+<span class="line"><span>            port: 8000</span></span>
+<span class="line"><span>          initialDelaySeconds: 10</span></span>
+<span class="line"><span>          periodSeconds: 10</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>        # 资源限制 — 防止 OOM</span></span>
+<span class="line"><span>        resources:</span></span>
+<span class="line"><span>          requests:</span></span>
+<span class="line"><span>            cpu: "500m"</span></span>
+<span class="line"><span>            memory: "512Mi"</span></span>
+<span class="line"><span>          limits:</span></span>
+<span class="line"><span>            cpu: "2000m"</span></span>
+<span class="line"><span>            memory: "2Gi"</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>      volumes:</span></span>
+<span class="line"><span>      - name: config</span></span>
+<span class="line"><span>        configMap:</span></span>
+<span class="line"><span>          name: hermes-config</span></span>
+<span class="line"><span>      - name: data</span></span>
+<span class="line"><span>        persistentVolumeClaim:</span></span>
+<span class="line"><span>          claimName: hermes-data-pvc</span></span></code></pre>
+<p><strong>PersistentVolumeClaim — 持久化记忆数据</strong></p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># k8s/manifest.yaml（PVC 部分）</span></span>
+<span class="line"><span>apiVersion: v1</span></span>
+<span class="line"><span>kind: PersistentVolumeClaim</span></span>
+<span class="line"><span>metadata:</span></span>
+<span class="line"><span>  name: hermes-data-pvc</span></span>
+<span class="line"><span>  namespace: hermes</span></span>
+<span class="line"><span>spec:</span></span>
+<span class="line"><span>  accessModes:</span></span>
+<span class="line"><span>    - ReadWriteOnce</span></span>
+<span class="line"><span>  resources:</span></span>
+<span class="line"><span>    requests:</span></span>
+<span class="line"><span>      storage: 10Gi</span></span>
+<span class="line"><span>  # 如果使用默认 StorageClass 可省略 storageClassName</span></span></code></pre>
+<p><strong>Service — 暴露服务</strong></p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># k8s/manifest.yaml（Service 部分）</span></span>
+<span class="line"><span>apiVersion: v1</span></span>
+<span class="line"><span>kind: Service</span></span>
+<span class="line"><span>metadata:</span></span>
+<span class="line"><span>  name: hermes-service</span></span>
+<span class="line"><span>  namespace: hermes</span></span>
+<span class="line"><span>spec:</span></span>
+<span class="line"><span>  selector:</span></span>
+<span class="line"><span>    app: hermes-agent</span></span>
+<span class="line"><span>  ports:</span></span>
+<span class="line"><span>  - port: 80</span></span>
+<span class="line"><span>    targetPort: 8000</span></span>
+<span class="line"><span>    protocol: TCP</span></span>
+<span class="line"><span>  type: ClusterIP</span></span></code></pre>
+<p><strong>预期结果</strong>：<code>kubectl apply -f k8s/manifest.yaml</code> 后，<code>kubectl get pods -n hermes</code> 显示 2 个 Pod 运行中，<code>kubectl logs -n hermes &#x3C;pod-name></code> 输出正常启动日志。</p>
+<blockquote>
+<p><strong>踩坑经验</strong>：首次部署后 Pod 反复 CrashLoopBackOff？几乎都是两个原因：一是 API Key 没有正确注入（用 <code>kubectl describe pod</code> 检查 Secret 挂载），二是 ConfigMap 中的 YAML 缩进错误（缩进必须与原始文件完全一致，K8s 不会做任何格式修正）。</p>
+</blockquote>
+<hr>
+<h2 id="步骤三配置自动扩缩容与资源限制">步骤三：配置自动扩缩容与资源限制</h2>
+<h3 id="hpa--基于并发请求数弹性伸缩">HPA — 基于并发请求数弹性伸缩</h3>
+<p>Hermes Agent 的请求处理能力与 LLM API 响应延迟强相关，不适合用 CPU/内存作为扩缩容指标——更好的选择是<strong>并发请求数</strong>。</p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># k8s/hpa.yaml</span></span>
+<span class="line"><span>apiVersion: autoscaling/v2</span></span>
+<span class="line"><span>kind: HorizontalPodAutoscaler</span></span>
+<span class="line"><span>metadata:</span></span>
+<span class="line"><span>  name: hermes-hpa</span></span>
+<span class="line"><span>  namespace: hermes</span></span>
+<span class="line"><span>spec:</span></span>
+<span class="line"><span>  scaleTargetRef:</span></span>
+<span class="line"><span>    apiVersion: apps/v1</span></span>
+<span class="line"><span>    kind: Deployment</span></span>
+<span class="line"><span>    name: hermes-agent</span></span>
+<span class="line"><span>  minReplicas: 2</span></span>
+<span class="line"><span>  maxReplicas: 10</span></span>
+<span class="line"><span>  metrics:</span></span>
+<span class="line"><span>  - type: Pods</span></span>
+<span class="line"><span>    pods:</span></span>
+<span class="line"><span>      metric:</span></span>
+<span class="line"><span>        name: hermes_concurrent_requests    # 自定义指标</span></span>
+<span class="line"><span>      target:</span></span>
+<span class="line"><span>        type: AverageValue</span></span>
+<span class="line"><span>        averageValue: 5                     # 每 Pod 平均 5 个并发请求时扩容</span></span>
+<span class="line"><span>  behavior:</span></span>
+<span class="line"><span>    scaleDown:</span></span>
+<span class="line"><span>      stabilizationWindowSeconds: 300       # 5 分钟内不缩减</span></span>
+<span class="line"><span>      policies:</span></span>
+<span class="line"><span>      - type: Percent</span></span>
+<span class="line"><span>        value: 50                           # 每次缩减不超过 50%</span></span>
+<span class="line"><span>        periodSeconds: 60</span></span>
+<span class="line"><span>    scaleUp:</span></span>
+<span class="line"><span>      stabilizationWindowSeconds: 30</span></span>
+<span class="line"><span>      policies:</span></span>
+<span class="line"><span>      - type: Percent</span></span>
+<span class="line"><span>        value: 100</span></span>
+<span class="line"><span>        periodSeconds: 15</span></span></code></pre>
+<p>自定义指标 <code>hermes_concurrent_requests</code> 需要配合 Prometheus Adapter 暴露给 K8s Metrics API。如果暂时没有自定义指标基础设施，可以先使用资源指标作为过渡：</p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  # 备选：同时使用 CPU 指标，避免 scaling 滞后</span></span>
+<span class="line"><span>  - type: Resource</span></span>
+<span class="line"><span>    resource:</span></span>
+<span class="line"><span>      name: cpu</span></span>
+<span class="line"><span>      target:</span></span>
+<span class="line"><span>        type: Utilization</span></span>
+<span class="line"><span>        averageUtilization: 75</span></span></code></pre>
+<p><strong>预期结果</strong>：使用 <code>ab</code> 或 <code>wrk</code> 对 Hermes Service 发起并发请求后，<code>kubectl get hpa -n hermes</code> 观察到副本数自动增加。</p>
+<hr>
+<h2 id="步骤四部署到集群并验证">步骤四：部署到集群并验证</h2>
+<p>现在执行全流程部署：</p>
+<pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># 1. 创建命名空间</span></span>
+<span class="line"><span>kubectl create namespace hermes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 2. 创建 Secret（替换为你自己的 API Key）</span></span>
+<span class="line"><span>kubectl create secret generic hermes-secrets \</span></span>
+<span class="line"><span>  --from-literal=OPENAI_API_KEY=sk-xxx \</span></span>
+<span class="line"><span>  --from-literal=ANTHROPIC_API_KEY=sk-ant-xxx \</span></span>
+<span class="line"><span>  -n hermes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 3. 应用清单文件</span></span>
+<span class="line"><span>kubectl apply -f k8s/manifest.yaml</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 4. 等待 Pod 就绪</span></span>
+<span class="line"><span>kubectl wait --for=condition=ready pod -l app=hermes-agent -n hermes --timeout=120s</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 5. 验证状态</span></span>
+<span class="line"><span>kubectl get all -n hermes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 输出示例：</span></span>
+<span class="line"><span># NAME                                READY   STATUS    RESTARTS   AGE</span></span>
+<span class="line"><span># pod/hermes-agent-7b8c5f9d6-4xk2j   1/1     Running   0          45s</span></span>
+<span class="line"><span># pod/hermes-agent-7b8c5f9d6-9n3pq   1/1     Running   0          45s</span></span>
+<span class="line"><span>#</span></span>
+<span class="line"><span># NAME                      TYPE        CLUSTER-IP      PORT(S)   AGE</span></span>
+<span class="line"><span># service/hermes-service    ClusterIP   10.96.118.42    80/TCP    50s</span></span>
+<span class="line"><span>#</span></span>
+<span class="line"><span># NAME                           READY   UP-TO-DATE   AVAILABLE   AGE</span></span>
+<span class="line"><span># deployment.apps/hermes-agent   2/2     2            2           50s</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 6. 测试访问（端口转发到本地）</span></span>
+<span class="line"><span>kubectl port-forward -n hermes service/hermes-service 8080:80</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 7. 在新终端发起测试请求</span></span>
+<span class="line"><span>curl -X POST http://localhost:8080/v1/chat/completions \</span></span>
+<span class="line"><span>  -H "Content-Type: application/json" \</span></span>
+<span class="line"><span>  -d '{"messages":[{"role":"user","content":"今天是几号？"}],"model":"gpt-4o"}'</span></span></code></pre>
+<p><strong>预期结果</strong>：返回 200 状态码和 LLM 的对话响应。</p>
+<hr>
+<h2 id="回顾">回顾</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做了什么</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dockerfile</td>
+<td>用多阶段构建 + 非 root 用户 + 健康检查封装了 Hermes Agent</td>
+<td>~15 分钟</td>
+</tr>
+<tr>
+<td>K8s 清单</td>
+<td>编写了 Deployment、ConfigMap、Secret、PVC 和 Service</td>
+<td>~15 分钟</td>
+</tr>
+<tr>
+<td>HPA 配置</td>
+<td>基于并发请求数设置了自动扩缩容策略</td>
+<td>~10 分钟</td>
+</tr>
+<tr>
+<td>部署验证</td>
+<td>部署到集群并测试了 API 调用</td>
+<td>~5 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>到此为止，你的 Hermes Agent 已经具备了生产部署的三个底线能力：<strong>容器化运行、持久化存储、自动伸缩</strong>。</p>
+<hr>
+<h2 id="行动清单">行动清单</h2>
+<ol>
+<li>用本章的 Dockerfile 模板在你自己的项目中构建镜像，确认健康检查端点可用</li>
+<li>将上一章的 <code>routing.yaml</code> 内容迁移到 ConfigMap，注意处理 YAML 缩进</li>
+<li>先用 <code>minikube</code> 本地部署一遍，执行 <code>curl</code> 和并发测试验证</li>
+<li>修改 HPA 的 <code>averageValue</code> 阈值，观察扩容和缩容的实际触发时间</li>
+<li>检查 <code>/opt/data</code> 目录中的数据是否因 Pod 重启而丢失，确认 PVC 挂载正确</li>
+</ol>
+<hr>
+<p>在下一章《监控与日志体系确保 Agent 在生产环境可观测》中，我们将为这个已经跑在 Kubernetes 上的 Hermes 实例接入 Prometheus 指标收集和 Grafana 可视化面板，并配置日志聚合管道——让你在 3 个 Pod 自动扩缩到 10 个时，依然能清楚看到每条对话请求走了哪个模型后端、延迟分布如何、记忆写入是否正常。</p> </div> </article> <nav class="toc-aside" aria-label="文章目录"><div class="toc-title">目 录</div><a class="toc-link lvl-2" href="#你需要什么" data-toc="你需要什么">你需要什么</a><a class="toc-link lvl-2" href="#最终成果" data-toc="最终成果">最终成果</a><a class="toc-link lvl-2" href="#步骤一编写生产级-dockerfile" data-toc="步骤一编写生产级-dockerfile">步骤一：编写生产级 Dockerfile</a><a class="toc-link lvl-3" href="#多阶段构建--非-root-用户" data-toc="多阶段构建--非-root-用户">多阶段构建 + 非 root 用户</a><a class="toc-link lvl-2" href="#步骤二准备-kubernetes-部署清单" data-toc="步骤二准备-kubernetes-部署清单">步骤二：准备 Kubernetes 部署清单</a><a class="toc-link lvl-3" href="#deployment--configmap--persistentvolume" data-toc="deployment--configmap--persistentvolume">Deployment + ConfigMap + PersistentVolume</a><a class="toc-link lvl-2" href="#步骤三配置自动扩缩容与资源限制" data-toc="步骤三配置自动扩缩容与资源限制">步骤三：配置自动扩缩容与资源限制</a><a class="toc-link lvl-3" href="#hpa--基于并发请求数弹性伸缩" data-toc="hpa--基于并发请求数弹性伸缩">HPA — 基于并发请求数弹性伸缩</a><a class="toc-link lvl-2" href="#步骤四部署到集群并验证" data-toc="步骤四部署到集群并验证">步骤四：部署到集群并验证</a><a class="toc-link lvl-2" href="#回顾" data-toc="回顾">回顾</a><a class="toc-link lvl-2" href="#行动清单" data-toc="行动清单">行动清单</a></nav> </div> </div>  <footer class="site-footer"> <div class="container"> <div class="foot-grid"> <div class="foot-brand"> <a class="brand" href="/"> <img class="brand-logo" src="/assets/images/avatar.jpg" alt="北鸟南游" width="34" height="34"> <span>北鸟<b>南游</b></span> </a> <p>专注 Web 前端学习与总结的个人技术知识库。把零散的知识结构化，把踩过的坑变成路标。</p> </div> <div class="foot-col"> <h5>知识板块</h5> <a href="/pages/7b2861/">前端技术</a><a href="/pages/16db06/">其它技术</a><a href="/pages/cfceaf/">专题小册</a><a href="/pages/038ca4/">资源分享</a> </div> <div class="foot-col"> <h5>热门入口</h5> <a href="/pages/1a0968/">极客专栏</a><a href="/pages/1266cb/">慕课专栏</a><a href="/pages/41e082/">面试题集</a><a href="/archives/">文章归档</a> </div> <div class="foot-col"> <h5>资源链接</h5> <a href="https://shenshuai.me/ming-ui-preview/" target="_blank" rel="noopener"> ming-ui 组件库 </a><a href="https://www.yuque.com/shenshuai89/front" target="_blank" rel="noopener"> 语雀文档 </a><a href="https://juejin.cn/user/1662117314561255/posts" target="_blank" rel="noopener"> 掘金主页 </a><a href="/about/"> 关于我 </a> </div> </div> <div class="foot-bottom"> <span>MIT Licensed · Copyright © 2016–2026 北鸟南游</span> <div class="foot-social"> <a href="https://juejin.cn/user/1662117314561255/posts" target="_blank" rel="noopener noreferrer" title="掘金" aria-label="掘金"> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14.3l6.8-3.9-2-1.2-4.8 2.8-4.8-2.8-2 1.2 6.8 3.9zm0-12.1L1.6 8.1 12 14.1l10.4-6L12 2.2zM1.6 12l2 1.2 8.4 4.8 8.4-4.8 2-1.2v8c0 .9-.5 1.8-1.3 2.2l-7.5 4.3c-.8.5-1.8.5-2.6 0L3 22.2c-.8-.5-1.4-1.3-1.4-2.2v-8z"/></svg> </a><a href="https://github.com/shenshuai89" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg> </a><a href="https://www.yuque.com/shenshuai89/front" target="_blank" rel="noopener noreferrer" title="语雀" aria-label="语雀"> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7.5C3 5 5 3 7.5 3h9C19 3 21 5 21 7.5v9c0 2.5-2 4.5-4.5 4.5h-9C5 21 3 19 3 16.5v-9zm5.5 3.2c-.5 2 .2 4.3 2.1 6 .1.1.3.1.4 0 2.8-2.2 4.2-5.4 4-8.5 0-.2-.2-.3-.4-.2-2.7 1-4.8 2.6-6.1 2.7z"/></svg> </a> </div> </div> </div> </footer> <button class="to-top" id="to-top" aria-label="回到顶部" title="回到顶部"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg> </button> /**
+ * 全站客户端行为（打包为一个小 JS）：
+ * 主题切换 / 移动端菜单 / 导航滚动态 / 代码复制 / 图片灯箱 / TOC 高亮 /
+ * 首页：打字机 / 数字滚动 / 滚动显现 / 时间轴切换 / 回到顶部 / AdSense
+ */
+<script type="module">const L=document.getElementById("theme-toggle");L?.addEventListener("click",()=>{const e=document.documentElement,t=e.dataset.theme==="dark"?"light":"dark";e.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}});const b=document.getElementById("site-header"),y=document.getElementById("to-top"),E=()=>{const e=window.scrollY||document.documentElement.scrollTop;b?.classList.toggle("scrolled",e>10),y?.classList.toggle("show",e>500)};window.addEventListener("scroll",E,{passive:!0});E();y?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));const u=document.getElementById("menu-toggle"),d=document.getElementById("site-nav");u?.addEventListener("click",()=>{const e=d?.classList.toggle("open");u.setAttribute("aria-expanded",String(!!e))});document.querySelectorAll(".nav-item.has-children > .nav-link").forEach(e=>{e.addEventListener("click",t=>{if(window.matchMedia("(max-width: 1023px)").matches){const o=t.currentTarget.parentElement;o.classList.contains("open")||(t.preventDefault(),o.classList.add("open"))}})});d?.querySelectorAll("a[href]").forEach(e=>{e.addEventListener("click",()=>d.classList.remove("open"))});document.querySelectorAll(".prose pre.astro-code").forEach(e=>{const t=document.createElement("button");t.className="code-copy",t.type="button",t.textContent="复制",t.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e.querySelector("code")?.innerText??""),t.textContent="已复制",t.classList.add("done"),setTimeout(()=>{t.textContent="复制",t.classList.remove("done")},1600)}catch{t.textContent="失败"}}),e.appendChild(t)});const s=document.createElement("dialog");s.className="lightbox";s.addEventListener("click",()=>s.close());document.body.appendChild(s);document.querySelectorAll(".prose img").forEach(e=>{e.addEventListener("click",()=>{s.innerHTML="";const t=e.cloneNode();t.style.cursor="zoom-out",s.appendChild(t),s.showModal()})});const r=Array.from(document.querySelectorAll(".toc-link"));if(r.length>0){const e=new Map;r.forEach(o=>e.set(o.dataset.toc??"",o));const t=new IntersectionObserver(o=>{for(const n of o)n.isIntersecting&&(r.forEach(c=>c.classList.remove("active")),e.get(n.target.id)?.classList.add("active"))},{rootMargin:"-15% 0px -70% 0px"});e.forEach((o,n)=>{const c=document.getElementById(n);c&&t.observe(c)})}const a=document.getElementById("role");if(a){const e=["前端开发","UI 设计","大前端 Coder","知识整理者"];let t=0,o=0,n=!1;const c=()=>{const l=e[t];if(n)a.textContent=l.slice(0,--o),o===0&&(n=!1,t=(t+1)%e.length);else if(a.textContent=l.slice(0,++o),o===l.length){n=!0,setTimeout(c,1600);return}setTimeout(c,n?60:110)};setTimeout(c,800)}const x=e=>{const t=parseInt(e.getAttribute("data-count")??"0",10);e.querySelector("small");const o=1400;let n=null;const c=l=>{n===null&&(n=l);const i=Math.min((l-n)/o,1),w=Math.floor((1-Math.pow(1-i,3))*t);e.childNodes[0].nodeValue=String(w),i<1?requestAnimationFrame(c):e.childNodes[0].nodeValue=String(t)};requestAnimationFrame(c)};let m=!1;const f=()=>{if(m)return;const e=document.querySelector(".stat");e&&e.getBoundingClientRect().top<window.innerHeight&&(m=!0,document.querySelectorAll(".stat .num[data-count]").forEach(x))};window.addEventListener("scroll",f,{passive:!0});f();const v=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&(t.target.classList.add("in"),v.unobserve(t.target))})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".reveal").forEach((e,t)=>{e.style.transitionDelay=`${t%4*60}ms`,v.observe(e)});const g=document.querySelectorAll(".tl-tab"),h=document.getElementById("tl-work"),p=document.getElementById("tl-edu");g.forEach(e=>{e.addEventListener("click",()=>{g.forEach(o=>o.classList.remove("active")),e.classList.add("active");const t=e.dataset.tl;h&&(h.hidden=t!=="work"),p&&(p.hidden=t!=="edu")})});try{window.adsbygoogle=window.adsbygoogle||[],document.querySelectorAll(".adsbygoogle").forEach(()=>{window.adsbygoogle.push({})})}catch{}</script> </body></html>
